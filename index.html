@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>معالم مكة | Makkah Landmarks</title>
+<meta name="description" content="دليل ثقافي تفاعلي ثلاثي الأبعاد لأبرز المعالم الدينية والتاريخية والثقافية في مكة المكرمة. An interactive 3D cultural guide to the landmarks of Makkah.">
+<meta name="theme-color" content="#3b2a1e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233b2a1e%27/%3E%3Cpath d=%27M32 8 37 18 48 15 45 26 56 32 45 38 48 49 37 46 32 56 27 46 16 49 19 38 8 32 19 26 16 15 27 18Z%27 fill=%27none%27 stroke=%27%23d8c09a%27 stroke-width=%273%27/%3E%3Crect x=%2725%27 y=%2725%27 width=%2714%27 height=%2714%27 fill=%27%23d8c09a%27/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="lib/maplibre-gl.css" rel="stylesheet">
+<link href="styles.css" rel="stylesheet">
+</head>
+<body>
+
+<div id="map" aria-label="خريطة مكة ثلاثية الأبعاد"></div>
+
+<!-- Loading screen -->
+<div id="loader" role="status">
+  <div class="loader-mark" aria-hidden="true">
+    <svg viewBox="0 0 64 64"><path d="M32 4 38 16 51 13 48 26 60 32 48 38 51 51 38 48 32 60 26 48 13 51 16 38 4 32 16 26 13 13 26 16Z" fill="none" stroke="currentColor" stroke-width="2.2"/><rect x="24" y="24" width="16" height="16" rx="1.5" fill="currentColor"/></svg>
+  </div>
+  <div class="loader-title">معالم مكة</div>
+  <div class="loader-sub">Makkah Landmarks</div>
+  <div class="loader-bar"><span id="loaderFill"></span></div>
+  <div class="loader-note" data-i18n="loading">جارٍ تحميل التضاريس والصور الجوية…</div>
+</div>
+
+<!-- Top bar -->
+<header id="topbar">
+  <a class="brand" href="#" id="brandLink" aria-label="Reset">
+    <svg class="brand-mark" viewBox="0 0 64 64" aria-hidden="true"><path d="M32 4 38 16 51 13 48 26 60 32 48 38 51 51 38 48 32 60 26 48 13 51 16 38 4 32 16 26 13 13 26 16Z" fill="none" stroke="currentColor" stroke-width="3"/><rect x="24" y="24" width="16" height="16" rx="1.5" fill="currentColor"/></svg>
+    <span class="brand-text"><b>معالم مكة</b><small>Makkah Landmarks</small></span>
+  </a>
+
+  <div class="search" role="search">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    <input id="search" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="ابحث عن معلم…" aria-label="Search" aria-controls="searchResults" aria-expanded="false">
+    <ul id="searchResults" role="listbox" hidden></ul>
+  </div>
+
+  <div class="top-actions">
+    <button id="listToggle" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="list" title="قائمة المعالم">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button id="aboutBtn" class="icon-btn" type="button" data-i18n-title="about" title="عن الدليل">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+  </div>
+</header>
+
+<!-- Filters -->
+<nav id="filters" aria-label="Filters">
+  <button type="button" class="chip active" data-filter="all"><span data-i18n="all">الكل</span><em id="count-all"></em></button>
+  <button type="button" class="chip" data-filter="religious"><i class="dot religious"></i><span data-i18n="religious">ديني</span><em id="count-religious"></em></button>
+  <button type="button" class="chip" data-filter="historical"><i class="dot historical"></i><span data-i18n="historical">تاريخي</span><em id="count-historical"></em></button>
+  <button type="button" class="chip" data-filter="cultural"><i class="dot cultural"></i><span data-i18n="cultural">ثقافي</span><em id="count-cultural"></em></button>
+</nav>
+
+<!-- Landmark list drawer -->
+<aside id="list" aria-label="Landmarks" hidden>
+  <div class="list-head">
+    <h2 data-i18n="list">قائمة المعالم</h2>
+    <button type="button" class="icon-btn small" id="listClose" data-i18n-title="close" title="إغلاق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+  </div>
+  <ol id="listItems"></ol>
+</aside>
+
+<!-- Information panel -->
+<article id="panel" aria-live="polite" hidden>
+  <div class="panel-media">
+    <img id="pPhoto" alt="" decoding="async">
+    <div class="panel-media-shade"></div>
+    <button type="button" class="icon-btn close-btn" id="panelClose" data-i18n-title="close" title="إغلاق">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+    </button>
+    <a id="pCredit" class="credit" target="_blank" rel="noopener"></a>
+  </div>
+  <div class="panel-body">
+    <div id="pTags" class="tags"></div>
+    <h1 id="pName"></h1>
+    <p id="pAlt" class="alt-name"></p>
+    <p id="pTagline" class="tagline"></p>
+
+    <section>
+      <h3 data-i18n="history">نبذة تاريخية</h3>
+      <p id="pHistory"></p>
+    </section>
+    <section>
+      <h3 data-i18n="significance">المكانة الدينية والثقافية</h3>
+      <p id="pSignificance"></p>
+    </section>
+    <section>
+      <h3 data-i18n="facts">حقائق مهمة</h3>
+      <ul id="pFacts" class="facts"></ul>
+    </section>
+    <section>
+      <h3 data-i18n="location">الموقع الجغرافي</h3>
+      <p id="pLocation"></p>
+      <dl class="geo">
+        <div><dt data-i18n="coords">الإحداثيات</dt><dd id="pCoords" dir="ltr"></dd></div>
+        <div><dt data-i18n="distance">المسافة من المسجد الحرام</dt><dd id="pDist"></dd></div>
+      </dl>
+    </section>
+    <section class="sources">
+      <h3 data-i18n="sources">المصادر</h3>
+      <ul id="pSources"></ul>
+    </section>
+
+    <div class="panel-nav">
+      <button type="button" class="nav-btn" id="prevBtn"><span aria-hidden="true">→</span> <span data-i18n="prev">السابق</span></button>
+      <button type="button" class="nav-btn primary" id="backBtn" data-i18n="back">العودة إلى الخريطة</button>
+      <button type="button" class="nav-btn" id="nextBtn"><span data-i18n="next">التالي</span> <span aria-hidden="true">←</span></button>
+    </div>
+  </div>
+</article>
+
+<!-- Map controls -->
+<div id="controls" role="toolbar" aria-label="Map controls">
+  <button type="button" class="ctrl" id="zoomIn" data-i18n-title="zoomIn" title="تكبير"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button type="button" class="ctrl" id="zoomOut" data-i18n-title="zoomOut" title="تصغير"><svg viewBox="0 0 24 24"><path d="M5 12h14" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+  <button type="button" class="ctrl" id="compass" data-i18n-title="north" title="اتجاه الشمال"><svg viewBox="0 0 24 24" id="compassIcon"><path d="M12 3l4 9h-8z" fill="#b5523b"/><path d="M12 21l-4-9h8z" fill="currentColor" opacity=".55"/></svg></button>
+  <button type="button" class="ctrl" id="tilt" data-i18n-title="tilt" title="ثنائي/ثلاثي الأبعاد"><span id="tiltLabel">2D</span></button>
+  <button type="button" class="ctrl" id="styleBtn" data-i18n-title="style" title="نمط الخريطة"><svg viewBox="0 0 24 24"><path d="m12 3 9 5-9 5-9-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="m3 13 9 5 9-5" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg></button>
+  <button type="button" class="ctrl" id="resetBtn" data-i18n-title="reset" title="إعادة ضبط العرض"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+</div>
+
+<div id="legend">
+  <span><i class="dot religious"></i><span data-i18n="religious">ديني</span></span>
+  <span><i class="dot historical"></i><span data-i18n="historical">تاريخي</span></span>
+  <span><i class="dot cultural"></i><span data-i18n="cultural">ثقافي</span></span>
+  <span class="route-key"><i></i><span data-i18n="route">مسار المشاعر (تخطيطي)</span></span>
+</div>
+
+<div id="hint" data-i18n="hint">اسحب للتحريك • انقر بزر الفأرة الأيمن واسحب للتدوير • مرّر للتكبير</div>
+
+<!-- About dialog -->
+<dialog id="about">
+  <form method="dialog" class="about-inner">
+    <h2 data-i18n="aboutTitle">عن الدليل</h2>
+    <div id="aboutBody"></div>
+    <button class="nav-btn primary" value="close" data-i18n="ok">حسنًا</button>
+  </form>
+</dialog>
+
+<script src="lib/maplibre-gl.js"></script>
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
