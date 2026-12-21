@@ -48,8 +48,24 @@
     s = s.replace(/(\d+)\.(\d+)/g, (_, a, b) => arNumber(+a) + " فاصلة " + arNumber(+b));
     return s.replace(/\d+/g, d => arNumber(+d));
   }
+  // Apply the pronunciation list (pronounce.js) to the spoken text only.
+  let sayRules = null;
+  function sayList(lang) {
+    if (!sayRules) {
+      const esc = x => x.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      const L = window.MK_SAY || { ar: [], en: [] };
+      sayRules = {
+        // Arabic: whole words, optionally after the prefixes و ف ب ل (e.g. بمنى, وعرفات).
+        ar: (L.ar || []).map(([a, b]) => [new RegExp("(^|[^\\u0621-\\u064A])([وفبل]{0,2})" + esc(a) + "(?![\\u0621-\\u064A])", "g"), "$1$2" + b]),
+        en: (L.en || []).map(([a, b]) => [new RegExp("(^|[^A-Za-z'])" + esc(a) + "(?![A-Za-z])", "gi"), "$1" + b])
+      };
+    }
+    return sayRules[lang] || [];
+  }
   function speakable(text, lang) {
     let s = String(text);
+    for (const [re, rep] of sayList(lang)) s = s.replace(re, rep);
+    if (lang === "en") s = s.replace(/(\w)['ʻ’](\w)/g, "$1$2").replace(/(\w)['ʻ’]/g, "$1");
     // Asides in brackets (alternative figures, citations, list numbers) are not read; date ranges are kept.
     s = s.replace(/\s*\(([^)]*)\)/g, (m, inner) => /\d{3,4}\s*(م|هـ|CE|AH)|–/.test(inner) ? (lang === "ar" ? "، " + inner + "،" : ", " + inner + ",") : "");
     s = s.replace(/&[#a-z0-9]+;/gi, " ");
