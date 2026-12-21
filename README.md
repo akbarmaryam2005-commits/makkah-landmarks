@@ -33,7 +33,14 @@ By default the guide uses the browser's own speech engine (Web Speech API). It p
 natural installed voice for the page language (Edge and Safari have the best Arabic voices).
 It reads only the text shown in the panel.
 
-Optional neural voice: server/tts-worker.js is a Cloudflare Worker that calls Azure Neural TTS.
+Recorded voice (recommended): tools/make-audio.js reads every panel's narration and saves it as
+audio/ar/<id>.mp3 and audio/en/<id>.mp3 using Google Cloud Text-to-Speech, then updates
+audio/manifest.js. Places with a recording play it; others use the browser voice.
+  GOOGLE_TTS_KEY=... node tools/make-audio.js      (the key is used only on your machine)
+If a device has no voice for the page language, the guide says so instead of reading the text
+with a voice for another language.
+
+Optional live neural voice: server/tts-worker.js is a Cloudflare Worker that calls Azure Neural TTS.
 The Azure key stays in the Worker's secrets and never reaches the browser.
   1. npx wrangler deploy server/tts-worker.js --name makkah-tts
   2. npx wrangler secret put AZURE_SPEECH_KEY      (and AZURE_SPEECH_REGION, ALLOWED_ORIGIN)

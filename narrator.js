@@ -51,10 +51,12 @@
   function speakable(text, lang) {
     let s = String(text);
     // Asides in brackets (alternative figures, citations, list numbers) are not read; date ranges are kept.
-    s = s.replace(/\s*\(([^)]*)\)/g, (m, inner) => /\d{3,4}\s*(م|هـ|CE|AH)|–/.test(inner) ? "، " + inner + "،" : "");
+    s = s.replace(/\s*\(([^)]*)\)/g, (m, inner) => /\d{3,4}\s*(م|هـ|CE|AH)|–/.test(inner) ? (lang === "ar" ? "، " + inner + "،" : ", " + inner + ",") : "");
     s = s.replace(/&[#a-z0-9]+;/gi, " ");
     for (const [re, rep] of SPOKEN[lang] || []) s = s.replace(re, rep);
     if (lang === "ar") s = arDigitsToWords(s);
+    else s = s.replace(/\s&\s/g, " and ");
+    s = s.replace(/([،,])\s*[،,]/g, "$1");
     return s.replace(/\s+([،.,])/g, "$1").replace(/\s+/g, " ").trim();
   }
   // Split into sentence-sized chunks: Chrome stops long utterances, and chunks give real progress.
@@ -79,6 +81,21 @@
     if (/compact|espeak/.test(n)) s -= 5;
     return s;
   }
+  // Chrome fills the voice list a moment after the page loads, so wait for it (at most 2.5 s).
+  let voicesPromise = null;
+  function voicesReady() {
+    if (!synth) return Promise.resolve();
+    if (synth.getVoices().length) return Promise.resolve();
+    if (!voicesPromise) voicesPromise = new Promise(res => {
+      const done = () => { clearInterval(iv); clearTimeout(to); res(); };
+      const iv = setInterval(() => { if (synth.getVoices().length) done(); }, 100);
+      const to = setTimeout(done, 2500);
+      if (synth.addEventListener) synth.addEventListener("voiceschanged", () => { if (synth.getVoices().length) done(); });
+    });
+    return voicesPromise;
+  }
+  // A voice only counts if it really speaks the language: a Spanish or English voice reading Arabic letters
+  // produces nonsense, so it is never used as a stand-in.
   function pickVoice(lang) {
     if (!synth) return null;
     const vs = synth.getVoices().filter(v => v.lang && v.lang.toLowerCase().startsWith(lang));
@@ -101,8 +118,9 @@
       if (synth) synth.onvoiceschanged = () => this.emit();
       this.tick = this.tick.bind(this);
     }
-    get supported() { return !!synth || this.engine === "server"; }
-    voiceName() { const v = pickVoice(this.lang); return v ? v.name : ""; }
+    get supported() { return !!synth || this.engine === "server" || this.recorded; }
+    get recorded() { return !!this.fileSrc; }
+    voiceName() { if (this.fileSrc) return this.lang === "ar" ? "تسجيل صوتي" : "Recorded voice"; const v = pickVoice(this.lang); return v ? v.name : ""; }
     hasVoice(lang) { return this.engine === "server" || !!pickVoice(lang); }
     emit() { this.onState(this); }
     progress() {
@@ -129,9 +147,12 @@
     }
 
     /* Load new text and, unless told otherwise, start speaking it. */
-    load(text, lang, { autoplay = true } = {}) {
+    load(text, lang, { autoplay = true, id = null } = {}) {
       this.stop(false);
       this.lang = lang;
+      // Recorded narration (audio/<lang>/<id>.mp3, listed in audio/manifest.js) is used first when it exists.
+      const M = window.MK_AUDIO || {};
+      this.fileSrc = id && M[lang] && M[lang][id] ? `audio/${lang}/${encodeURIComponent(id)}.mp3?v=${M.version || 1}` : null;
       this.text = speakable(text, lang);
       this.chunks = chunk(this.text);
       this.total = Math.max(1, this.chunks.reduce((n, c) => n + c.length, 0));
@@ -144,16 +165,41 @@
       if (!this.chunks.length) return;
       if (this.muted) { this.muted = false; store.set("mk-muted", false); }
       if (this.state === "ended") { this.index = 0; this.doneChars = 0; }
+      if (this.fileSrc) return this.playFile();
       if (this.engine === "server") return this.playServer();
       this.playBrowser();
     }
-    playBrowser() {
-      if (!synth) { this.fail("unsupported"); return; }
-      const voice = pickVoice(this.lang);
+    async playFile() {
       const token = ++this.token;
+      if (synth) synth.cancel();
+      if (!this.audio) {
+        this.audio = new Audio(this.fileSrc);
+        this.audio.onended = () => { if (token === this.token || this.audio) { this.state = "ended"; this.emit(); } };
+        this.audio.ontimeupdate = () => this.emit();
+        this.audio.onerror = () => { this.fileSrc = null; this.audio = null; this.playBrowser(); };
+      }
+      if (this.state === "ended") this.audio.currentTime = 0;
+      this.audio.muted = false;
+      this.state = "playing"; this.message = ""; this.emit();
+      try { await this.audio.play(); }
+      catch (err) {
+        if (token !== this.token) return;
+        this.state = "idle"; this.message = err && err.name === "NotAllowedError" ? "blocked" : "";
+        if (this.message) this.state = "error";
+        this.emit();
+      }
+    }
+    async playBrowser() {
+      if (!synth) { this.fail("unsupported"); return; }
+      const token = ++this.token;
+      this.state = "playing"; this.message = ""; this.emit();
+      await voicesReady();
+      if (token !== this.token) return;
+      const voice = pickVoice(this.lang);
+      if (!voice) { this.fail("novoice"); return; }
       const wasBusy = synth.speaking || synth.pending;
       synth.cancel();
-      this.state = "playing"; this.message = voice ? "" : "novoice";
+      this.state = "playing"; this.message = "";
       // Queue every remaining sentence at once, so the engine moves straight on with no gap between them.
       const queue = () => {
         if (token !== this.token) return;
@@ -161,8 +207,8 @@
         this.chunks.slice(startAt).forEach((text, k) => {
           const i = startAt + k;
           const u = new SpeechSynthesisUtterance(text);
-          u.lang = voice ? voice.lang : (this.lang === "ar" ? "ar-SA" : "en-GB");
-          if (voice) u.voice = voice;
+          u.lang = voice.lang;
+          u.voice = voice;
           u.rate = 1;
           u.pitch = 1;
           u.onstart = () => {
@@ -246,5 +292,6 @@
     setAuto(a) { this.auto = a; store.set("mk-auto", a); this.emit(); }
     fail(code) { this.token++; this.state = "error"; this.message = code; this.emit(); }
   }
+  Narrator.speakable = speakable; Narrator.chunk = chunk;
   window.Narrator = Narrator;
 })();

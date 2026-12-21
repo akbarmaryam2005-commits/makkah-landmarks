@@ -43,7 +43,7 @@
       play: "تشغيل", pause: "إيقاف مؤقت", replay: "إعادة من البداية", mute: "كتم الصوت", unmute: "إلغاء الكتم", auto: "تلقائي",
       autoTitle: "تشغيل الشرح الصوتي تلقائيًا عند اختيار موقع",
       listen: "استمع إلى المرشد الصوتي", playing: "يُقرأ الآن…", paused: "متوقف مؤقتًا", ended: "انتهت القراءة", muted: "الصوت مكتوم",
-      a_novoice: "لا يوجد صوت عربي مثبت على هذا الجهاز؛ سيُستخدم الصوت الافتراضي إن وُجد. يمكنك إضافة الصوت العربي من إعدادات النظام (الكلام / تحويل النص إلى كلام).",
+      a_novoice: "لا يوجد صوت عربي على هذا الجهاز، لذلك لن يقرأ المرشد النص العربي بصوت غير عربي. للاستماع: افتح الموقع في متصفح Edge، أو أضف صوتًا عربيًا من إعدادات النظام (ويندوز: الإعدادات ← الوقت واللغة ← الكلام؛ ماك وآيفون: تسهيلات الاستخدام ← المحتوى المنطوق ← الأصوات).",
       a_blocked: "منع المتصفح التشغيل التلقائي. اضغط زر التشغيل للاستماع.",
       a_error: "تعذّر تشغيل الصوت على هذا المتصفح.", a_unsupported: "هذا المتصفح لا يدعم تحويل النص إلى كلام.",
       viewToday: "عرض الباب الحالي بهذا الاسم", compare: "قارن بين الأمس واليوم", compareTitle: "المسجد الحرام بين الأمس واليوم",
@@ -82,7 +82,7 @@
       play: "Play", pause: "Pause", replay: "Replay from start", mute: "Mute", unmute: "Unmute", auto: "Auto",
       autoTitle: "Read automatically when a place is selected",
       listen: "Listen to the voice guide", playing: "Reading…", paused: "Paused", ended: "Finished", muted: "Muted",
-      a_novoice: "No English voice is installed on this device; the default voice will be used if available.",
+      a_novoice: "This device has no English voice, so the guide won't read English with a voice for another language. To listen, open the site in Edge, or add an English voice in your system settings (Windows: Settings → Time & language → Speech; Mac and iPhone: Accessibility → Spoken Content → Voices).",
       a_blocked: "The browser blocked autoplay. Press play to listen.",
       a_error: "Couldn't play audio in this browser.", a_unsupported: "This browser doesn't support text-to-speech.",
       viewToday: "See today's gate with this name", compare: "Compare then and now", compareTitle: "The Sacred Mosque, then and now",
@@ -549,7 +549,10 @@
     const parts = [c.name + (item.number ? (lang === "ar" ? `، رقم ${item.number}.` : `, number ${item.number}.`) : ".")];
     if (c.tagline) parts.push(c.tagline + ".");
     [["history"], ["significance"], ["serves"], ["access"]].forEach(([k]) => { if (c[k]) parts.push(`${t(k)}. ${c[k]}`); });
-    // The key-facts list is shown but not read: it repeats the text above and is mostly figures and citations.
+    // Key facts are read too, minus citations ("per Saudipedia"), bracketed asides and the gate number already said.
+    const cleanFact = f => f.replace(/\s*\([^)]*\)/g, "").replace(/[،,]?\s*(بحسب|حسب|وفق|per|according to)\s+[^،,.;]+/gi, "").replace(/[.،]\s*$/, "").trim();
+    const facts = (c.facts || []).filter(f => !(item.number && /رقم الباب|Gate number/i.test(f))).map(cleanFact).filter(f => f.length > 2);
+    if (facts.length) parts.push(`${t("facts")}. ` + facts.join(". ") + ".");
     if (c.location) parts.push(`${t("location")}. ${c.location}`);
     if (item.section === "miqat" && item.coords && item.precision === "verified") parts.push(`${t("distKaaba")}: ${fmtDist(item)}.`);
     return parts.join(" ");
@@ -570,7 +573,7 @@
     $("aMute").setAttribute("aria-pressed", n.muted);
     $("aAuto").checked = n.auto;
     $("aVoice").textContent = n.engine === "browser" ? n.voiceName() : "";
-    const msg = !n.supported ? t("a_unsupported") : n.state === "error" ? t("a_" + (n.message || "error")) : (n.state === "playing" && n.message === "novoice") ? t("a_novoice") : "";
+    const msg = !n.supported ? t("a_unsupported") : n.state === "error" ? t("a_" + (n.message || "error")) : "";
     $("aMsg").textContent = msg; $("aMsg").hidden = !msg;
   }
   $("aPlay").addEventListener("click", () => narrator.toggle());
@@ -639,7 +642,7 @@
     } else {
       toast(t("p_pending"));
     }
-    narrator.load(narrationText(item), lang, { autoplay: !opts.noAudio });
+    narrator.load(narrationText(item), lang, { autoplay: !opts.noAudio, id: item.id });
     if (!opts.keepFocus && !isMobile()) setTimeout(() => $("aPlay").focus({ preventScroll: true }), 60);
   }
   function closePanel(fly = true) {
@@ -784,7 +787,7 @@
     applyLang();
     // Stop the old narration; read the open panel again in the new language.
     if (activeId) {
-      narrator.load(narrationText(byId[activeId]), lang);
+      narrator.load(narrationText(byId[activeId]), lang, { id: activeId });
       map.easeTo({ padding: panelPadding(), duration: 500 });
     } else narrator.stop();
   }));
@@ -838,5 +841,5 @@
   buildMarkers();
   applyLang();
   syncControls();
-  window.__mk = { map, select, closePanel, switchSection, narrator, get section() { return section; } };
+  window.__mk = { map, select, closePanel, switchSection, narrator, byId, narrationFor: (id, l) => { const keep = lang; lang = l; const s = narrationText(byId[id]); lang = keep; return s; }, get section() { return section; } };
 })();
