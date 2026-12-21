@@ -7,7 +7,7 @@ window.MIQAT = [
     precision: "verified",
     cats: ["prophetic"],
     view: { zoom: 15.6, pitch: 55, bearing: 0 },
-    photo: null,
+    photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/d/d9/Masjid-u-Shajarah_-_Abiar_Ali_Mosque_-_Miqats.jpg/1280px-Masjid-u-Shajarah_-_Abiar_Ali_Mosque_-_Miqats.jpg", credit: "Aymanzaid2, CC BY-SA 4.0, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Masjid-u-Shajarah_-_Abiar_Ali_Mosque_-_Miqats.jpg" },
     ar: {
       name: "ذو الحليفة",
       tagline: "ميقات أهل المدينة المنورة، ويُعرف اليوم بأبيار علي",
@@ -44,7 +44,7 @@ window.MIQAT = [
     precision: "verified",
     cats: ["prophetic"],
     view: { zoom: 15, pitch: 55, bearing: 0 },
-    photo: null,
+    photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/9e/Mosque_at_Johfa.JPG/1280px-Mosque_at_Johfa.JPG", credit: "Md iet, CC BY-SA 3.0, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Mosque_at_Johfa.JPG" },
     ar: {
       name: "الجحفة",
       tagline: "ميقات أهل الشام ومصر والمغرب",
@@ -79,7 +79,7 @@ window.MIQAT = [
     precision: "verified",
     cats: ["prophetic"],
     view: { zoom: 15.6, pitch: 55, bearing: 0 },
-    photo: null,
+    photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/3/3d/Meeqat_Qarn_al_Manazil.jpg/1280px-Meeqat_Qarn_al_Manazil.jpg", credit: "King Eliot, CC BY-SA 4.0, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Meeqat_Qarn_al_Manazil.jpg" },
     ar: {
       name: "قرن المنازل",
       tagline: "ميقات أهل نجد، ويُعرف اليوم بالسيل الكبير",
@@ -116,7 +116,7 @@ window.MIQAT = [
     precision: "verified",
     cats: ["prophetic"],
     view: { zoom: 15.8, pitch: 55, bearing: 0 },
-    photo: null,
+    photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/40/Yalamlam.jpg/1280px-Yalamlam.jpg", credit: "Aiman titi, CC BY-SA 3.0, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Yalamlam.jpg" },
     ar: {
       name: "يلملم",
       tagline: "ميقات أهل اليمن، ويُحرم الحجاج اليوم من مسجد السعدية",
@@ -153,7 +153,7 @@ window.MIQAT = [
     precision: "approx",
     cats: ["umar"],
     view: { zoom: 14.6, pitch: 55, bearing: 0 },
-    photo: null,
+    photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/49/%D8%B0%D8%A7%D8%AA_%D8%B9%D8%B1%D9%82.jpg/1280px-%D8%B0%D8%A7%D8%AA_%D8%B9%D8%B1%D9%82.jpg", credit: "المؤرخ اسماعيل, CC BY-SA 4.0, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:%D8%B0%D8%A7%D8%AA_%D8%B9%D8%B1%D9%82.jpg" },
     ar: {
       name: "ذات عرق",
       tagline: "ميقات أهل العراق، ويُعرف اليوم بالضريبة",

@@ -549,8 +549,9 @@
     const parts = [c.name + (item.number ? (lang === "ar" ? `، رقم ${item.number}.` : `, number ${item.number}.`) : ".")];
     if (c.tagline) parts.push(c.tagline + ".");
     [["history"], ["significance"], ["serves"], ["access"]].forEach(([k]) => { if (c[k]) parts.push(`${t(k)}. ${c[k]}`); });
-    if (c.facts && c.facts.length) parts.push(`${t("facts")}. ` + c.facts.map(f => f.replace(/[.،]$/, "")).join(". ") + ".");
+    // The key-facts list is shown but not read: it repeats the text above and is mostly figures and citations.
     if (c.location) parts.push(`${t("location")}. ${c.location}`);
+    if (item.section === "miqat" && item.coords && item.precision === "verified") parts.push(`${t("distKaaba")}: ${fmtDist(item)}.`);
     return parts.join(" ");
   }
   function updateAudioUI(n) {
@@ -590,7 +591,7 @@
     if (item.photo) {
       img.hidden = false; $("pNoPhoto").hidden = true;
       img.onload = () => img.classList.add("loaded");
-      img.onerror = () => { img.hidden = true; $("pNoPhoto").hidden = false; };
+      img.onerror = () => { img.hidden = true; $("pNoPhoto").hidden = false; $("pCredit").hidden = true; };
       img.src = item.photo.src; img.alt = c.name;
       $("pCredit").textContent = "📷 " + item.photo.credit; $("pCredit").href = item.photo.page; $("pCredit").hidden = false;
     } else {

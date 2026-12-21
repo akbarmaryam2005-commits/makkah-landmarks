@@ -18,10 +18,44 @@
     ar: [[/ﷺ/g, "صلى الله عليه وسلم"], [/[﴿﴾«»]/g, ""], [/م²/g, " متر مربع"], [/(\d)\s*كم/g, "$1 كيلومتر"], [/(\d)\s+م(?=[\s،.]|$)/g, "$1 متر"], [/≈/g, "نحو "], [/(\d),(\d{3})/g, "$1$2"], [/–/g, " إلى "], [/(\d+)هـ/g, "$1 للهجرة"], [/(\d{3,4})م(?=[\s،.)]|$)/g, "$1 ميلادية"]],
     en: [[/ﷺ/g, ", peace be upon him,"], [/["«»]/g, ""], [/m²/g, " square metres"], [/(\d)\s*km\b/g, "$1 kilometres"], [/(\d)\s*m\b/g, "$1 metres"], [/≈/g, "about "], [/(\d)–(\d)/g, "$1 to $2"], [/\bAH\b/g, "A H"], [/\bCE\b/g, "C E"], [/\bc\. /g, "around "]]
   };
+  // Arabic voices often read Western digits digit by digit or in English, so numbers are spoken as Arabic words.
+  const AR_ONES = ["صفر", "واحد", "اثنان", "ثلاثة", "أربعة", "خمسة", "ستة", "سبعة", "ثمانية", "تسعة", "عشرة",
+    "أحد عشر", "اثنا عشر", "ثلاثة عشر", "أربعة عشر", "خمسة عشر", "ستة عشر", "سبعة عشر", "ثمانية عشر", "تسعة عشر"];
+  const AR_TENS = ["", "", "عشرون", "ثلاثون", "أربعون", "خمسون", "ستون", "سبعون", "ثمانون", "تسعون"];
+  const AR_HUNDREDS = ["", "مئة", "مئتان", "ثلاثمئة", "أربعمئة", "خمسمئة", "ستمئة", "سبعمئة", "ثمانمئة", "تسعمئة"];
+  function arBelow1000(n) {
+    const parts = [];
+    const h = Math.floor(n / 100), r = n % 100;
+    if (h) parts.push(AR_HUNDREDS[h]);
+    if (r) {
+      if (r < 20) parts.push(AR_ONES[r]);
+      else { const o = r % 10, t = Math.floor(r / 10); parts.push(o ? AR_ONES[o] + " و" + AR_TENS[t] : AR_TENS[t]); }
+    }
+    return parts.join(" و");
+  }
+  function arNumber(n) {
+    if (n === 0) return AR_ONES[0];
+    if (n >= 1e9) return String(n);
+    const parts = [];
+    const mil = Math.floor(n / 1e6), th = Math.floor((n % 1e6) / 1000), rest = n % 1000;
+    if (mil) parts.push(mil === 1 ? "مليون" : mil === 2 ? "مليونان" : mil <= 10 ? arBelow1000(mil) + " ملايين" : arBelow1000(mil) + " مليون");
+    if (th) parts.push(th === 1 ? "ألف" : th === 2 ? "ألفان" : th <= 10 ? arBelow1000(th) + " آلاف" : arBelow1000(th) + " ألف");
+    if (rest) parts.push(arBelow1000(rest));
+    return parts.join(" و");
+  }
+  function arDigitsToWords(s) {
+    s = s.replace(/[٠-٩]/g, d => String(d.charCodeAt(0) - 0x660));
+    s = s.replace(/(\d+)\.(\d+)/g, (_, a, b) => arNumber(+a) + " فاصلة " + arNumber(+b));
+    return s.replace(/\d+/g, d => arNumber(+d));
+  }
   function speakable(text, lang) {
     let s = String(text);
+    // Asides in brackets (alternative figures, citations, list numbers) are not read; date ranges are kept.
+    s = s.replace(/\s*\(([^)]*)\)/g, (m, inner) => /\d{3,4}\s*(م|هـ|CE|AH)|–/.test(inner) ? "، " + inner + "،" : "");
+    s = s.replace(/&[#a-z0-9]+;/gi, " ");
     for (const [re, rep] of SPOKEN[lang] || []) s = s.replace(re, rep);
-    return s.replace(/\s+/g, " ").trim();
+    if (lang === "ar") s = arDigitsToWords(s);
+    return s.replace(/\s+([،.,])/g, "$1").replace(/\s+/g, " ").trim();
   }
   // Split into sentence-sized chunks: Chrome stops long utterances, and chunks give real progress.
   function chunk(text, max = 190) {
@@ -84,9 +118,14 @@
       return Math.min(1, (this.doneChars + within) / this.total);
     }
     tick() {
-      if (this.state !== "playing") return;
-      this.emit();
-      requestAnimationFrame(this.tick);
+      if (this.ticking) return;
+      this.ticking = true;
+      const loop = () => {
+        if (this.state !== "playing") { this.ticking = false; return; }
+        this.emit();
+        setTimeout(loop, 250);   // a few updates a second is enough for the progress bar
+      };
+      loop();
     }
 
     /* Load new text and, unless told otherwise, start speaking it. */
@@ -112,35 +151,43 @@
       if (!synth) { this.fail("unsupported"); return; }
       const voice = pickVoice(this.lang);
       const token = ++this.token;
+      const wasBusy = synth.speaking || synth.pending;
       synth.cancel();
       this.state = "playing"; this.message = voice ? "" : "novoice";
-      const speakNext = () => {
+      // Queue every remaining sentence at once, so the engine moves straight on with no gap between them.
+      const queue = () => {
         if (token !== this.token) return;
-        if (this.index >= this.chunks.length) { this.state = "ended"; this.emit(); return; }
-        const text = this.chunks[this.index];
-        const u = new SpeechSynthesisUtterance(text);
-        u.lang = voice ? voice.lang : (this.lang === "ar" ? "ar-SA" : "en-GB");
-        if (voice) u.voice = voice;
-        u.rate = this.lang === "ar" ? 0.92 : 0.96;
-        u.pitch = 1;
-        u.onstart = () => { if (token === this.token) { this.chunkStart = performance.now(); this.boundary = 0; } };
-        u.onboundary = e => { if (token === this.token && typeof e.charIndex === "number") this.boundary = e.charIndex; };
-        u.onend = () => {
-          if (token !== this.token) return;
-          this.doneChars += text.length; this.boundary = 0; this.index++;
-          speakNext();
-        };
-        u.onerror = e => {
-          if (token !== this.token) return;
-          if (e.error === "interrupted" || e.error === "canceled") return;
-          this.fail(e.error === "not-allowed" ? "blocked" : "error");
-        };
+        const startAt = this.index;
+        this.chunks.slice(startAt).forEach((text, k) => {
+          const i = startAt + k;
+          const u = new SpeechSynthesisUtterance(text);
+          u.lang = voice ? voice.lang : (this.lang === "ar" ? "ar-SA" : "en-GB");
+          if (voice) u.voice = voice;
+          u.rate = 1;
+          u.pitch = 1;
+          u.onstart = () => {
+            if (token !== this.token) return;
+            this.index = i; this.doneChars = this.chunks.slice(0, i).reduce((n, c) => n + c.length, 0);
+            this.chunkStart = performance.now(); this.boundary = 0;
+          };
+          u.onboundary = e => { if (token === this.token && typeof e.charIndex === "number") this.boundary = e.charIndex; };
+          u.onend = () => {
+            if (token !== this.token || i !== this.chunks.length - 1) return;
+            this.index = this.chunks.length; this.doneChars = this.total; this.state = "ended"; this.emit();
+          };
+          u.onerror = e => {
+            if (token !== this.token) return;
+            if (e.error === "interrupted" || e.error === "canceled") return;
+            this.fail(e.error === "not-allowed" ? "blocked" : "error");
+          };
+          synth.speak(u);
+        });
         this.chunkStart = performance.now();
-        synth.speak(u);
       };
-      speakNext();
+      // Chrome can drop an utterance queued in the same moment as cancel(), so wait a beat if it was busy.
+      if (wasBusy) setTimeout(queue, 60); else queue();
       this.emit();
-      requestAnimationFrame(this.tick);
+      this.tick();
     }
     async playServer() {
       const token = ++this.token;

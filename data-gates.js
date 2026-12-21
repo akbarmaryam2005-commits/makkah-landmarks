@@ -6,7 +6,7 @@
 window.GATES = [
   {
     id: "g-kabdulaziz", number: "1", main: true, coords: [39.82599, 21.42095], precision: "approx", cats: ["main"],
-    view: { zoom: 18, pitch: 50, bearing: 0 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 0 }, photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/9/91/Main_door_haram.jpg/1280px-Main_door_haram.jpg", credit: "yousefmadari, Public domain, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Main_door_haram.jpg" },
     ar: {
       name: "باب الملك عبدالعزيز", tagline: "أحد الأبواب الرئيسية، يُستدل عليه بمئذنتيه",
       history: "من أبواب التوسعة السعودية، ويحمل اسم الملك عبدالعزيز آل سعود.",
@@ -153,7 +153,7 @@ window.GATES = [
   },
   {
     id: "g-kfahd", number: "79", main: true, coords: [39.82287, 21.4233], precision: "approx", cats: ["main"],
-    view: { zoom: 18, pitch: 50, bearing: 90 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 90 }, photo: { src: "https://upload.wikimedia.org/wikipedia/commons/thumb/5/50/King_Fahd_Gate_Haram.jpg/1280px-King_Fahd_Gate_Haram.jpg", credit: "King Eliot, CC BY-SA 4.0, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:King_Fahd_Gate_Haram.jpg" },
     ar: {
       name: "باب الملك فهد", tagline: "مدخل توسعة الملك فهد",
       history: "أُنشئ ضمن توسعة الملك فهد (1986–1994م) التي أضافت جناحًا جديدًا وساحات للصلاة، ويُدخل منه إلى الجناح الجديد.",

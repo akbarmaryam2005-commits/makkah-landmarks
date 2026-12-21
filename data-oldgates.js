@@ -47,7 +47,8 @@ window.OLDGATES_COMPARE = {
     g("o-ali", "east", 3, 3, "continues", null,
       { name: "باب علي", alt: "باب بني هاشم، باب البطحاء", history: "له ثلاثة طاقات، وجُدد في العهد العثماني.", significance: "ذكر دليل الرئاسة (1430هـ) بابًا باسم باب علي في الساحة الشرقية.", facts: ["الجهة: الشرقية", "عدد الطاقات: 3", "من أسمائه: باب بني هاشم", "الحالة: الاسم مستمر في باب حالي"] },
       { name: "Bab Ali", alt: "Bab Bani Hashim, Bab al-Batha'", history: "A gate of three arches, renovated in the Ottoman period.", significance: "The Presidency's 1430 AH guide lists a Bab Ali in the eastern courtyard.", facts: ["Side: east", "Arches: 3", "Also called Bab Bani Hashim", "Status: name continues at a current gate"] },
-      [OKAZ, NAMES, ["Presidency visitor guide 1430 AH", "https://makkawi.azurewebsites.net/Article/688"]]),
+      [OKAZ, NAMES, ["Presidency visitor guide 1430 AH", "https://makkawi.azurewebsites.net/Article/688"]],
+      { photo: { src: "https://upload.wikimedia.org/wikipedia/commons/1/1a/Mekka_B%C3%A2b_%CA%BBAl%C4%AB%2C_Tor_der_heiligen_Moschee_an_der_Ostecke%3B_durch_das_mittlere_Portal_wird_das_Zemzemhaus_sichtbar._LCCN2002714730.jpg", credit: "B. Moritz (c. 1914, Library of Congress), Public domain, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Mekka_B%C3%A2b_%CA%BBAl%C4%AB%2C_Tor_der_heiligen_Moschee_an_der_Ostecke%3B_durch_das_mittlere_Portal_wird_das_Zemzemhaus_sichtbar._LCCN2002714730.jpg" } }),
     // South side, east to west
     g("o-bazan", "south", 0, 2, "gone", null,
       { name: "باب بازان", alt: "باب بني عائذ", history: "له طاقان، وسُمي بعين بازان القريبة منه.", significance: "يرتبط بعين بازان، إحدى عيون مكة القديمة.", facts: ["الجهة: الجنوبية", "عدد الطاقات: 2", "الحالة: غير مذكور في قوائم الأبواب الحالية"] },
