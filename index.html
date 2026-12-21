@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>معالم مكة | Makkah Landmarks</title>
-<meta name="description" content="دليل ثقافي تفاعلي ثلاثي الأبعاد لأبرز المعالم الدينية والتاريخية والثقافية في مكة المكرمة. An interactive 3D cultural guide to the landmarks of Makkah.">
+<meta name="description" content="دليل رقمي تفاعلي ثنائي اللغة لمكة المكرمة والمسجد الحرام: المعالم والمواقيت وحدود الحرم وأبواب الحرم الحالية والتاريخية، مع مرشد صوتي. A bilingual interactive 3D guide to Makkah with a voice tour guide.">
 <meta name="theme-color" content="#3b2a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233b2a1e%27/%3E%3Cpath d=%27M32 8 37 18 48 15 45 26 56 32 45 38 48 49 37 46 32 56 27 46 16 49 19 38 8 32 19 26 16 15 27 18Z%27 fill=%27none%27 stroke=%27%23d8c09a%27 stroke-width=%273%27/%3E%3Crect x=%2725%27 y=%2725%27 width=%2714%27 height=%2714%27 fill=%27%23d8c09a%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -37,33 +37,55 @@
 
   <div class="search" role="search">
     <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-    <input id="search" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="ابحث عن معلم…" aria-label="Search" aria-controls="searchResults" aria-expanded="false">
+    <input id="search" type="search" autocomplete="off" spellcheck="false" data-i18n-ph="searchPh" placeholder="ابحث عن معلم أو ميقات أو باب…" aria-label="Search" aria-controls="searchResults" aria-expanded="false">
     <ul id="searchResults" role="listbox" hidden></ul>
   </div>
 
   <div class="top-actions">
-    <button id="listToggle" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="list" title="قائمة المعالم">
+    <button id="listToggle" class="icon-btn" type="button" aria-expanded="false" data-i18n-title="list" title="القائمة">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M4 12h16M4 18h10" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
     <button id="aboutBtn" class="icon-btn" type="button" data-i18n-title="about" title="عن الدليل">
       <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 11v6M12 7.5v.5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
-    <button id="langBtn" class="lang-btn" type="button" aria-label="Switch language">EN</button>
+    <div class="lang-switch" role="group" aria-label="Language / اللغة">
+      <button type="button" data-lang="ar" lang="ar">العربية</button>
+      <button type="button" data-lang="en" lang="en">EN</button>
+    </div>
   </div>
 </header>
 
-<!-- Filters -->
-<nav id="filters" aria-label="Filters">
-  <button type="button" class="chip active" data-filter="all"><span data-i18n="all">الكل</span><em id="count-all"></em></button>
-  <button type="button" class="chip" data-filter="religious"><i class="dot religious"></i><span data-i18n="religious">ديني</span><em id="count-religious"></em></button>
-  <button type="button" class="chip" data-filter="historical"><i class="dot historical"></i><span data-i18n="historical">تاريخي</span><em id="count-historical"></em></button>
-  <button type="button" class="chip" data-filter="cultural"><i class="dot cultural"></i><span data-i18n="cultural">ثقافي</span><em id="count-cultural"></em></button>
+<!-- Sections -->
+<nav id="sections" aria-label="Sections">
+  <button type="button" class="tab" data-section="landmarks"><span data-i18n="s_landmarks">معالم مكة</span></button>
+  <button type="button" class="tab" data-section="miqat"><span data-i18n="s_miqat">المواقيت</span></button>
+  <button type="button" class="tab" data-section="boundary"><span data-i18n="s_boundary">حدود الحرم</span></button>
+  <button type="button" class="tab" data-section="gates"><span data-i18n="s_gates">أبواب الحرم</span></button>
+  <button type="button" class="tab" data-section="oldgates"><span data-i18n="s_oldgates">أبواب الحرم القديمة</span></button>
 </nav>
 
-<!-- Landmark list drawer -->
-<aside id="list" aria-label="Landmarks" hidden>
+<!-- Filters (built per section) -->
+<nav id="filters" aria-label="Filters"></nav>
+
+<!-- Section info card -->
+<aside id="infoCard" hidden>
+  <button type="button" class="info-head" id="infoToggle" aria-expanded="true">
+    <span id="infoTitle"></span>
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+  <div class="info-body" id="infoBody"></div>
+</aside>
+
+<!-- Timeline (historical gates) -->
+<div id="timeline" hidden>
+  <div class="tl-track" id="tlTrack" role="group"></div>
+  <p class="tl-note" id="tlNote"></p>
+</div>
+
+<!-- List drawer -->
+<aside id="list" aria-label="List" hidden>
   <div class="list-head">
-    <h2 data-i18n="list">قائمة المعالم</h2>
+    <h2 id="listTitle">قائمة المعالم</h2>
     <button type="button" class="icon-btn small" id="listClose" data-i18n-title="close" title="إغلاق">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
@@ -75,43 +97,63 @@
 <article id="panel" aria-live="polite" hidden>
   <div class="panel-media">
     <img id="pPhoto" alt="" decoding="async">
+    <div class="no-photo" id="pNoPhoto" hidden>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="10" r="1.8" fill="currentColor"/><path d="m4 17 5-5 4 4 3-3 4 4" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+      <span data-i18n="noPhoto">لا تتوفر صورة موثقة بعد</span>
+    </div>
     <div class="panel-media-shade"></div>
     <button type="button" class="icon-btn close-btn" id="panelClose" data-i18n-title="close" title="إغلاق">
       <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
     </button>
+    <span id="pNumber" class="gate-no" hidden></span>
     <a id="pCredit" class="credit" target="_blank" rel="noopener"></a>
   </div>
+
+  <!-- Voice guide -->
+  <div class="audio" id="audio">
+    <button type="button" class="a-btn a-main" id="aPlay" data-i18n-title="play" title="تشغيل">
+      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
+      <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
+    </button>
+    <div class="a-mid">
+      <div class="a-label"><span id="aStatus" data-i18n="listen">استمع إلى المرشد الصوتي</span><span id="aVoice" class="a-voice"></span></div>
+      <div class="a-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="aBar"><span id="aFill"></span></div>
+    </div>
+    <button type="button" class="a-btn" id="aReplay" data-i18n-title="replay" title="إعادة">
+      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </button>
+    <button type="button" class="a-btn" id="aMute" data-i18n-title="mute" title="كتم الصوت" aria-pressed="false">
+      <svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+      <svg class="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
+    </button>
+    <label class="a-auto" title="">
+      <input type="checkbox" id="aAuto">
+      <span class="sw" aria-hidden="true"></span>
+      <span data-i18n="auto">تلقائي</span>
+    </label>
+  </div>
+  <p class="a-msg" id="aMsg" hidden></p>
+
   <div class="panel-body">
     <div id="pTags" class="tags"></div>
     <h1 id="pName"></h1>
     <p id="pAlt" class="alt-name"></p>
     <p id="pTagline" class="tagline"></p>
-
-    <section>
-      <h3 data-i18n="history">نبذة تاريخية</h3>
-      <p id="pHistory"></p>
-    </section>
-    <section>
-      <h3 data-i18n="significance">المكانة الدينية والثقافية</h3>
-      <p id="pSignificance"></p>
-    </section>
-    <section>
-      <h3 data-i18n="facts">حقائق مهمة</h3>
-      <ul id="pFacts" class="facts"></ul>
-    </section>
+    <p id="pPrecision" class="precision"></p>
+    <div id="pSections"></div>
     <section>
       <h3 data-i18n="location">الموقع الجغرافي</h3>
       <p id="pLocation"></p>
       <dl class="geo">
         <div><dt data-i18n="coords">الإحداثيات</dt><dd id="pCoords" dir="ltr"></dd></div>
-        <div><dt data-i18n="distance">المسافة من المسجد الحرام</dt><dd id="pDist"></dd></div>
+        <div><dt id="pDistLabel" data-i18n="distance">المسافة من المسجد الحرام</dt><dd id="pDist"></dd></div>
       </dl>
     </section>
+    <div id="pLink"></div>
     <section class="sources">
       <h3 data-i18n="sources">المصادر</h3>
       <ul id="pSources"></ul>
     </section>
-
     <div class="panel-nav">
       <button type="button" class="nav-btn" id="prevBtn"><span aria-hidden="true">→</span> <span data-i18n="prev">السابق</span></button>
       <button type="button" class="nav-btn primary" id="backBtn" data-i18n="back">العودة إلى الخريطة</button>
@@ -130,14 +172,10 @@
   <button type="button" class="ctrl" id="resetBtn" data-i18n-title="reset" title="إعادة ضبط العرض"><svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
 </div>
 
-<div id="legend">
-  <span><i class="dot religious"></i><span data-i18n="religious">ديني</span></span>
-  <span><i class="dot historical"></i><span data-i18n="historical">تاريخي</span></span>
-  <span><i class="dot cultural"></i><span data-i18n="cultural">ثقافي</span></span>
-  <span class="route-key"><i></i><span data-i18n="route">مسار المشاعر (تخطيطي)</span></span>
-</div>
+<div id="legend"></div>
 
 <div id="hint" data-i18n="hint">اسحب للتحريك • انقر بزر الفأرة الأيمن واسحب للتدوير • مرّر للتكبير</div>
+<div id="toast" role="status" hidden></div>
 
 <!-- About dialog -->
 <dialog id="about">
@@ -148,8 +186,36 @@
   </form>
 </dialog>
 
+<!-- Then / now comparison -->
+<dialog id="compare">
+  <div class="cmp-inner">
+    <div class="cmp-head">
+      <h2 data-i18n="compareTitle">المسجد الحرام بين الأمس واليوم</h2>
+      <button type="button" class="icon-btn small" id="cmpClose" data-i18n-title="close" title="إغلاق">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+    <div class="cmp-stage" id="cmpStage">
+      <img id="cmpNow" alt="">
+      <div class="cmp-then" id="cmpThenWrap"><img id="cmpThen" alt=""></div>
+      <div class="cmp-handle" id="cmpHandle" aria-hidden="true"></div>
+      <span class="cmp-tag then" id="cmpThenTag"></span>
+      <span class="cmp-tag now" id="cmpNowTag"></span>
+    </div>
+    <input type="range" id="cmpRange" min="0" max="100" value="50" data-i18n-title="compareSlider" aria-label="Compare">
+    <p class="cmp-note" id="cmpNote"></p>
+    <p class="cmp-credits" id="cmpCredits"></p>
+  </div>
+</dialog>
+
+<script src="config.js"></script>
 <script src="lib/maplibre-gl.js"></script>
 <script src="data.js"></script>
+<script src="data-miqat.js"></script>
+<script src="data-boundary.js"></script>
+<script src="data-gates.js"></script>
+<script src="data-oldgates.js"></script>
+<script src="narrator.js"></script>
 <script src="app.js"></script>
 </body>
 </html>
