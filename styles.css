@@ -360,3 +360,10 @@ body.has-timeline #legend{display:none}
   #list{top:auto;bottom:calc(100px + env(safe-area-inset-bottom))}
   #panel{top:auto}
 }
+
+.video-btn{display:flex;align-items:center;justify-content:center;gap:8px;margin:4px 0 18px;width:100%;text-decoration:none;background:var(--brown);color:var(--cream)}
+.video-btn:hover{background:var(--brown-2)}
+.video-btn svg{width:20px;height:20px;flex:none}
+.video-btn:focus-visible{outline:2.5px solid var(--sand);outline-offset:2px}
+a.credit:not([href]){cursor:default}
+#pSections section p+p{margin-top:10px}

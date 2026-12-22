@@ -1,7 +1,7 @@
 معالم مكة | Makkah Landmarks
 ================================
 
-An interactive 3D guide to Makkah in Arabic and English, with five sections and a voice guide.
+An interactive 3D guide to Makkah in Arabic and English, with five sections.
 
 How to open
 -----------
@@ -27,45 +27,21 @@ Sections
 
 Every panel shows how precise its location is and lists its sources.
 
-Voice guide
------------
-By default the guide uses the browser's own speech engine (Web Speech API). It picks the most
-natural installed voice for the page language (Edge and Safari have the best Arabic voices).
-It reads only the text shown in the panel.
-
-Recorded voice (included): every place has an Arabic and an English recording in audio/, made with
-open-source voices (Piper ar_JO-kareem for Arabic, Kokoro for English) by tools/record_local.py.
-The Arabic text the voice reads is fully vowelled in narration-ar.js. To fix a word, edit it there and
-re-record just that place: python3 tools/record_local.py --models <models folder> <place id>
-
-Cloud voice (optional): tools/make_audio_cloud.py records the Arabic from tools/narration-ar-full.json
-with Google (GOOGLE_TTS_KEY, e.g. ar-XA-Chirp3-HD-Charon) or Azure (AZURE_SPEECH_KEY, region eastus,
-e.g. ar-SA-HamedNeural). Keys are used only by the script and never go into the website.
-
-If a device has no voice for the page language, the guide says so instead of reading the text
-with a voice for another language.
-
-Optional live neural voice: server/tts-worker.js is a Cloudflare Worker that calls Azure Neural TTS.
-The Azure key stays in the Worker's secrets and never reaches the browser.
-  1. npx wrangler deploy server/tts-worker.js --name makkah-tts
-  2. npx wrangler secret put AZURE_SPEECH_KEY      (and AZURE_SPEECH_REGION, ALLOWED_ORIGIN)
-  3. Put the Worker URL in config.js: ttsEndpoint: "https://makkah-tts.<you>.workers.dev"
-If the Worker fails, the site falls back to the browser voice.
+Voice guide: removed at the owner's request (December 2026). The recordings and tools are in the git
+history before this change if it is ever wanted again.
 
 Files
 -----
 index.html         page structure
 styles.css         design (sandstone / cream / olive / brown, Alexandria + IBM Plex Sans Arabic)
 app.js             map, sections, pins, labels, search, filters, panel, timeline, language switch
-narrator.js        voice guide
-config.js          optional voice server URL (no keys)
 data.js            the 11 landmarks
 data-miqat.js      the five miqats
 data-boundary.js   Haram boundary points
 data-gates.js      current gates
 data-oldgates.js   historical gates, eras and comparison images
-server/            optional voice proxy (not part of the static site)
 img/               landmark photos from Wikimedia Commons (credits in each panel)
+images/gates/      gate photos supplied for the site (Bab al-Salam photo: Saudi Press Agency)
 lib/               MapLibre GL JS 4.7.1 (BSD-3-Clause)
 
 Tips

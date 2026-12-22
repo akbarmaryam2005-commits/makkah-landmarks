@@ -1,6 +1,6 @@
 /* معالم مكة | Makkah Landmarks — bilingual interactive guide
    Five sections share one MapLibre map, one information panel, one search, one language system
-   and one voice guide (narrator.js).
+   (The voice guide was removed at the owner's request; see git history.)
    Map data: AWS Terrain Tiles, Esri World Imagery, OpenStreetMap via OpenFreeMap. */
 (() => {
   "use strict";
@@ -25,7 +25,7 @@
       north: "الشمال", east: "الشرق", south: "الجنوب", west: "الغرب",
       main: "أبواب رئيسية", masa: "جهة المسعى", other: "أبواب أخرى",
       continues: "الاسم باقٍ", renamed: "أعيدت تسميته", gone: "لم يعد في قوائم اليوم",
-      history: "نبذة تاريخية", significance: "المكانة والأهمية", facts: "حقائق مهمة", location: "الموقع الجغرافي",
+      history: "نبذة تاريخية", more: "معلومات إضافية", video: "مشاهدة الفيديو", significance: "المكانة والأهمية", facts: "حقائق مهمة", location: "الموقع الجغرافي",
       serves: "الحجاج الذين يُحرمون منه", access: "معلومات الوصول وذوي الإعاقة",
       coords: "الإحداثيات", distance: "المسافة من المسجد الحرام", distKaaba: "المسافة المستقيمة من الكعبة",
       sources: "المصادر", prev: "السابق", next: "التالي", back: "العودة إلى الخريطة",
@@ -64,7 +64,7 @@
       north: "North", east: "East", south: "South", west: "West",
       main: "Main gates", masa: "Mas'a side", other: "Other gates",
       continues: "Name continues", renamed: "Renamed", gone: "Not in today's lists",
-      history: "Historical background", significance: "Significance", facts: "Key facts", location: "Geographical location",
+      history: "Historical background", more: "More information", video: "Watch Video", significance: "Significance", facts: "Key facts", location: "Geographical location",
       serves: "Pilgrims who enter ihram here", access: "Access & accessibility",
       coords: "Coordinates", distance: "Distance from the Sacred Mosque", distKaaba: "Straight-line distance from the Kaaba",
       sources: "Sources", prev: "Previous", next: "Next", back: "Back to the map",
@@ -542,44 +542,6 @@
   $("search").addEventListener("blur", () => setTimeout(() => { $("searchResults").hidden = true; }, 120));
   $("search").addEventListener("focus", () => { if ($("search").value) runSearch(); });
 
-  /* ---------- Voice guide ---------- */
-  const narrator = new Narrator(updateAudioUI);
-  function narrationText(item) {
-    const c = item[lang];
-    const parts = [c.name + (item.number ? (lang === "ar" ? `، رقم ${item.number}.` : `, number ${item.number}.`) : ".")];
-    if (c.tagline) parts.push(c.tagline + ".");
-    [["history"], ["significance"], ["serves"], ["access"]].forEach(([k]) => { if (c[k]) parts.push(`${t(k)}. ${c[k]}`); });
-    // Key facts are read too, minus citations ("per Saudipedia"), bracketed asides and the gate number already said.
-    const cleanFact = f => f.replace(/\s*\([^)]*\)/g, "").replace(/[،,]?\s*(بحسب|حسب|وفق|per|according to)\s+[^،,.;]+/gi, "").replace(/[.،]\s*$/, "").trim();
-    const facts = (c.facts || []).filter(f => !(item.number && /رقم الباب|Gate number/i.test(f))).map(cleanFact).filter(f => f.length > 2);
-    if (facts.length) parts.push(`${t("facts")}. ` + facts.join(". ") + ".");
-    if (c.location) parts.push(`${t("location")}. ${c.location}`);
-    if (item.section === "miqat" && item.coords && item.precision === "verified") parts.push(`${t("distKaaba")}: ${fmtDist(item)}.`);
-    return parts.join(" ");
-  }
-  function updateAudioUI(n) {
-    const box = $("audio");
-    box.classList.toggle("playing", n.state === "playing");
-    box.classList.toggle("muted", n.muted);
-    const pct = Math.round(n.progress() * 100);
-    $("aFill").style.width = pct + "%";
-    $("aBar").setAttribute("aria-valuenow", pct);
-    const status = n.muted ? t("muted") : n.state === "playing" ? t("playing") : n.state === "paused" ? t("paused") : n.state === "ended" ? t("ended") : t("listen");
-    $("aStatus").textContent = status;
-    $("aPlay").title = n.state === "playing" ? t("pause") : t("play");
-    $("aPlay").setAttribute("aria-label", $("aPlay").title);
-    $("aMute").title = n.muted ? t("unmute") : t("mute");
-    $("aMute").setAttribute("aria-label", $("aMute").title);
-    $("aMute").setAttribute("aria-pressed", n.muted);
-    $("aAuto").checked = n.auto;
-    $("aVoice").textContent = n.engine === "browser" ? n.voiceName() : "";
-    const msg = !n.supported ? t("a_unsupported") : n.state === "error" ? t("a_" + (n.message || "error")) : "";
-    $("aMsg").textContent = msg; $("aMsg").hidden = !msg;
-  }
-  $("aPlay").addEventListener("click", () => narrator.toggle());
-  $("aReplay").addEventListener("click", () => narrator.replay());
-  $("aMute").addEventListener("click", () => narrator.setMuted(!narrator.muted));
-  $("aAuto").addEventListener("change", e => narrator.setAuto(e.target.checked));
 
   /* ---------- Panel ---------- */
   function panelPadding() {
@@ -595,8 +557,10 @@
       img.hidden = false; $("pNoPhoto").hidden = true;
       img.onload = () => img.classList.add("loaded");
       img.onerror = () => { img.hidden = true; $("pNoPhoto").hidden = false; $("pCredit").hidden = true; };
+      img.style.objectPosition = item.photo.pos || "";
       img.src = item.photo.src; img.alt = c.name;
-      $("pCredit").textContent = "📷 " + item.photo.credit; $("pCredit").href = item.photo.page; $("pCredit").hidden = false;
+      $("pCredit").textContent = "📷 " + item.photo.credit; $("pCredit").hidden = false;
+      if (item.photo.page) $("pCredit").href = item.photo.page; else $("pCredit").removeAttribute("href");
     } else {
       img.hidden = true; img.removeAttribute("src"); $("pNoPhoto").hidden = false; $("pCredit").hidden = true;
     }
@@ -614,6 +578,8 @@
     $("pPrecision").textContent = prec ? t("p_" + prec) : "";
     $("pSections").innerHTML = ["history", "significance", "serves", "access"].filter(k => c[k])
       .map(k => `<section><h3>${esc(t(k))}</h3><p>${esc(c[k])}</p></section>`).join("")
+      + (c.more && c.more.length ? `<section><h3>${esc(t("more"))}</h3>${c.more.map(p => `<p>${esc(p)}</p>`).join("")}</section>` : "")
+      + (item.video ? `<a class="nav-btn video-btn" href="${esc(item.video)}" target="_blank" rel="noopener noreferrer"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 8.2v7.6l6-3.8z" fill="currentColor"/></svg><span>${esc(t("video"))}</span></a>` : "")
       + (c.facts && c.facts.length ? `<section><h3>${esc(t("facts"))}</h3><ul class="facts">${c.facts.map(f => `<li>${esc(f)}</li>`).join("")}</ul></section>` : "");
     $("pLocation").textContent = c.location || "";
     $("pCoords").textContent = fmtCoords(item.section === "oldgates" ? null : item.coords);
@@ -642,11 +608,8 @@
     } else {
       toast(t("p_pending"));
     }
-    narrator.load(narrationText(item), lang, { autoplay: !opts.noAudio, id: item.id });
-    if (!opts.keepFocus && !isMobile()) setTimeout(() => $("aPlay").focus({ preventScroll: true }), 60);
   }
   function closePanel(fly = true) {
-    narrator.stop();
     if (!activeId && $("panel").hidden) return;
     const prev = activeId;
     $("panel").hidden = true;
@@ -675,7 +638,7 @@
     if (!SECTIONS[sk]) return;
     const changed = sk !== section;
     if (changed && !opts.keepCamera) closePanel(false);
-    if (changed) { narrator.stop(); activeId = null; $("panel").hidden = true; document.body.classList.remove("panel-open"); }
+    if (changed) { activeId = null; $("panel").hidden = true; document.body.classList.remove("panel-open"); }
     section = sk; filter = "all";
     document.querySelectorAll("#sections .tab").forEach(b => b.setAttribute("aria-current", b.dataset.section === sk));
     ["route", "route-glow", "miqat-lines", "bnd-lines", "old-outline", "old-outline-fill"].forEach(id => {
@@ -715,15 +678,13 @@
 
   /* ---------- About ---------- */
   const ABOUT = {
-    ar: `<p>دليل رقمي تفاعلي لمكة المكرمة والمسجد الحرام في خمسة أقسام: المعالم، والمواقيت، وحدود الحرم، وأبواب الحرم الحالية، وأبواب الحرم القديمة، مع مرشد صوتي يقرأ المعلومات المعروضة.</p>
+    ar: `<p>دليل رقمي تفاعلي لمكة المكرمة والمسجد الحرام في خمسة أقسام: المعالم، والمواقيت، وحدود الحرم، وأبواب الحرم الحالية، وأبواب الحرم القديمة.</p>
       <p><b>الدقة</b></p><ul><li>كل موقع مُعلَّم بدرجة دقته: متحقق منه، أو تقريبي، أو تخطيطي، أو بانتظار التحقق.</li><li>أرقام الأبواب من الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي كما نشرتها سعودي جازيت (2025)، ومن دليل الرئاسة لعام 1430هـ.</li><li>لا يُرسم خط لحدود الحرم لعدم توفر بيانات مساحية مفتوحة يمكن التحقق منها.</li></ul>
-      <p><b>المرشد الصوتي</b></p><ul><li>يستخدم أصوات المتصفح والنظام (Web Speech)، ويفضل الأصوات الطبيعية المتاحة. ويمكن ربطه بخدمة صوت عصبي عبر خادم يحفظ المفتاح السري.</li></ul>
-      <p><b>البيانات</b></p><ul><li>التضاريس: AWS Terrain Tiles. الصور الجوية: Esri World Imagery. المباني والطرق: OpenStreetMap عبر OpenFreeMap. الصور: Wikimedia Commons.</li></ul>
+      <p><b>البيانات</b></p><ul><li>التضاريس: AWS Terrain Tiles. الصور الجوية: Esri World Imagery. المباني والطرق: OpenStreetMap عبر OpenFreeMap. الصور: Wikimedia Commons، ووكالة الأنباء السعودية (واس)، وصور زُوِّد بها الموقع.</li></ul>
       <p><b>مراجع رسمية</b></p><ul><li><a href="https://alharamain.gov.sa/" target="_blank" rel="noopener">الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي</a></li><li><a href="https://www.rcmc.gov.sa/e-services/interactive-geospatial-maps-of-makkah" target="_blank" rel="noopener">الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة: الخرائط الجيومكانية</a></li></ul>`,
-    en: `<p>An interactive digital guide to Makkah and the Sacred Mosque in five sections: Landmarks, Miqat Locations, Haram Boundaries, current Gates and Historical Gates, with a voice guide that reads the information shown.</p>
+    en: `<p>An interactive digital guide to Makkah and the Sacred Mosque in five sections: Landmarks, Miqat Locations, Haram Boundaries, current Gates and Historical Gates.</p>
       <p><b>Accuracy</b></p><ul><li>Every position is labelled with its precision: verified, approximate, schematic or pending verification.</li><li>Gate numbers come from the General Authority for the Care of the Two Holy Mosques as reported by Saudi Gazette (2025), and from the Presidency's 1430 AH guide.</li><li>No Haram boundary line is drawn, because no open, verifiable survey of it was available.</li></ul>
-      <p><b>Voice guide</b></p><ul><li>Uses the browser and system voices (Web Speech), preferring natural voices where installed. It can be connected to a neural voice service through a server that keeps the secret key.</li></ul>
-      <p><b>Data</b></p><ul><li>Terrain: AWS Terrain Tiles. Imagery: Esri World Imagery. Buildings and roads: OpenStreetMap via OpenFreeMap. Photos: Wikimedia Commons.</li></ul>
+      <p><b>Data</b></p><ul><li>Terrain: AWS Terrain Tiles. Imagery: Esri World Imagery. Buildings and roads: OpenStreetMap via OpenFreeMap. Photos: Wikimedia Commons, the Saudi Press Agency (SPA), and photos supplied for this site.</li></ul>
       <p><b>Official references</b></p><ul><li><a href="https://alharamain.gov.sa/" target="_blank" rel="noopener">General Authority for the Care of the Two Holy Mosques</a></li><li><a href="https://www.rcmc.gov.sa/e-services/interactive-geospatial-maps-of-makkah" target="_blank" rel="noopener">Royal Commission for Makkah City and Holy Sites: geospatial maps</a></li></ul>`
   };
   $("aboutBtn").addEventListener("click", () => {
@@ -771,13 +732,11 @@
     $("map").setAttribute("aria-label", lang === "ar" ? "خريطة مكة ثلاثية الأبعاد" : "3D map of Makkah");
     $("prevBtn").firstElementChild.textContent = lang === "ar" ? "→" : "←";
     $("nextBtn").lastElementChild.textContent = lang === "ar" ? "←" : "→";
-    $("aAuto").parentElement.title = t("autoTitle");
     applyLabelsText();
     renderFilters(); renderLegend(); renderInfoCard(); renderTimeline(); renderList();
     if (activeId) fillPanel(byId[activeId]);
     if ($("about").open) $("aboutBody").innerHTML = ABOUT[lang];
     if ($("search").value) runSearch();
-    updateAudioUI(narrator);
     scheduleLabels();
   }
   document.querySelectorAll(".lang-switch button").forEach(b => b.addEventListener("click", () => {
@@ -785,11 +744,7 @@
     lang = b.dataset.lang;
     store.set("mk-lang", lang);
     applyLang();
-    // Stop the old narration; read the open panel again in the new language.
-    if (activeId) {
-      narrator.load(narrationText(byId[activeId]), lang, { id: activeId });
-      map.easeTo({ padding: panelPadding(), duration: 500 });
-    } else narrator.stop();
+    if (activeId) map.easeTo({ padding: panelPadding(), duration: 500 });
   }));
 
   /* ---------- Keyboard + hash ---------- */
@@ -841,5 +796,5 @@
   buildMarkers();
   applyLang();
   syncControls();
-  window.__mk = { map, select, closePanel, switchSection, narrator, byId, narrationFor: (id, l) => { const keep = lang; lang = l; const s = narrationText(byId[id]); lang = keep; return s; }, get section() { return section; } };
+  window.__mk = { map, select, closePanel, switchSection, byId, get section() { return section; } };
 })();

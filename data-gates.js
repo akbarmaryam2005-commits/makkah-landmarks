@@ -27,7 +27,7 @@ window.GATES = [
   },
   {
     id: "g-ajyad", number: "5", main: false, coords: [39.82679, 21.4211], precision: "approx", cats: ["other"],
-    view: { zoom: 18, pitch: 50, bearing: 20 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 20 }, photo: { src: "images/gates/bab-ajyad.jpg", pos: "center 30%", credit: "Photo supplied for this site; original source unknown", page: "" },
     ar: {
       name: "باب أجياد", tagline: "مدخل من جهة حي أجياد",
       history: "يحمل اسم حي أجياد جنوب المسجد الحرام، وكان للمسجد قديمًا أبواب تحمل الاسم نفسه.",
@@ -48,7 +48,7 @@ window.GATES = [
   },
   {
     id: "g-safa", number: "13", main: false, coords: [39.82743, 21.42165], precision: "approx", cats: ["masa"],
-    view: { zoom: 18, pitch: 50, bearing: 60 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 60 }, photo: { src: "images/gates/bab-al-safa.jpg", credit: "Photo supplied for this site; original source unknown", page: "" },
     ar: {
       name: "باب الصفا", tagline: "عند طرف المسعى من جهة الصفا",
       history: "يحمل اسم جبل الصفا، وكان للمسجد قبل التوسعات السعودية باب بالاسم نفسه يُعرف أيضًا بباب بني مخزوم.",
@@ -69,7 +69,7 @@ window.GATES = [
   },
   {
     id: "g-salam", number: null, main: false, coords: [39.82776, 21.4242], precision: "approx", cats: ["masa"],
-    view: { zoom: 18, pitch: 50, bearing: 80 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 80 }, photo: { src: "images/gates/bab-al-salam.jpg", pos: "center top", credit: "Saudi Press Agency (SPA)", page: "" },
     ar: {
       name: "باب السلام", tagline: "باب الدخول التقليدي للقادمين أول مرة",
       history: "يحمل اسم باب السلام التاريخي الذي عُرف أيضًا بباب بني شيبة، وجدده السلطان سليمان القانوني.",
@@ -175,11 +175,16 @@ window.GATES = [
   {
     id: "g-kabdullah", number: "100", main: true, coords: [39.8262, 21.4284], precision: "approx", cats: ["main"],
     view: { zoom: 17.4, pitch: 50, bearing: 180 }, photo: null,
+    video: "https://x.com/SulimanXl/status/1816015542592979254?s=08",
     ar: {
       name: "باب الملك عبدالله", tagline: "مدخل توسعة الملك عبدالله الشمالية",
       history: "يقع في التوسعة الشمالية التي أُعلن عنها في عهد الملك عبدالله بن عبدالعزيز عام 2008م، وسُمي باسمه.",
       significance: "من الأبواب الرئيسية التي حددتها الهيئة للدخول والخروج، ويُستدل عليه بمئذنتيه.",
       access: "حددت الهيئة مسارات خاصة لذوي الإعاقة وكبار السن ضمن تنظيم الأبواب.",
+      more: [
+        "يعدّ باب الملك عبدالله بن عبدالعزيز أعلى أبواب المسجد الحرام والأكبر على مستوى العالم بحسب الهيئة العامة للعناية بالمسجد الحرام والمسجد النبوي.",
+        "وأبانت الهيئة أن عدد أبواب المسجد الحرام يبلغ 210 بوابات، زُوِّدت بلوحات رقمية إرشادية تضيء باللون الأخضر حال وجود إمكانية لدخول المصلين، وتضيء باللون الأحمر حال اكتمال الطاقة الاستيعابية للمسجد الحرام."
+      ],
       facts: ["رقم الباب: 100", "في التوسعة الشمالية", "من الأبواب الرئيسية المميزة بالمآذن"],
       location: "الجهة الشمالية، في توسعة الملك عبدالله."
     },
@@ -188,10 +193,14 @@ window.GATES = [
       history: "In the northern expansion announced under King Abdullah bin Abdulaziz in 2008, and named after him.",
       significance: "One of the main entry and exit gates designated by the Authority, recognisable by its minarets.",
       access: "The Authority designates separate routes for people with disabilities and the elderly.",
+      more: [
+        "According to the General Authority for the Care of the Grand Mosque and the Prophet\u2019s Mosque, King Abdullah bin Abdulaziz Gate is the tallest gate of the Grand Mosque and the largest gate in the world.",
+        "The authority also stated that the Grand Mosque has 210 gates equipped with digital guidance signs. These signs illuminate green when worshippers can enter and red when the mosque has reached its maximum capacity."
+      ],
       facts: ["Gate number: 100", "In the northern expansion", "One of the main gates marked by minarets"],
       location: "North side, in the King Abdullah expansion."
     },
-    sources: [["Saudi Gazette, 21 Mar 2025", "https://saudigazette.com.sa/article/650342/SAUDI-ARABIA/Key-gates-and-bridges-designated-at-Grand-Mosque-to-manage-Ramadan-crowds"], ["Wikipedia: Masjid al-Haram", "https://en.wikipedia.org/wiki/Masjid_al-Haram"]]
+    sources: [["General Authority for the Care of the Grand Mosque and the Prophet\u2019s Mosque", "https://alharamain.gov.sa/"], ["Saudi Gazette, 21 Mar 2025", "https://saudigazette.com.sa/article/650342/SAUDI-ARABIA/Key-gates-and-bridges-designated-at-Grand-Mosque-to-manage-Ramadan-crowds"], ["Wikipedia: Masjid al-Haram", "https://en.wikipedia.org/wiki/Masjid_al-Haram"]]
   },
   {
     id: "g-nabi", number: null, main: false, coords: null, precision: "pending", cats: ["masa"], photo: null,

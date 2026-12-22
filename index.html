@@ -4,14 +4,14 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>معالم مكة | Makkah Landmarks</title>
-<meta name="description" content="دليل رقمي تفاعلي ثنائي اللغة لمكة المكرمة والمسجد الحرام: المعالم والمواقيت وحدود الحرم وأبواب الحرم الحالية والتاريخية، مع مرشد صوتي. A bilingual interactive 3D guide to Makkah with a voice tour guide.">
+<meta name="description" content="دليل رقمي تفاعلي ثنائي اللغة لمكة المكرمة والمسجد الحرام: المعالم والمواقيت وحدود الحرم وأبواب الحرم الحالية والتاريخية. A bilingual interactive 3D guide to Makkah.">
 <meta name="theme-color" content="#3b2a1e">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 64 64%27%3E%3Crect width=%2764%27 height=%2764%27 rx=%2714%27 fill=%27%233b2a1e%27/%3E%3Cpath d=%27M32 8 37 18 48 15 45 26 56 32 45 38 48 49 37 46 32 56 27 46 16 49 19 38 8 32 19 26 16 15 27 18Z%27 fill=%27none%27 stroke=%27%23d8c09a%27 stroke-width=%273%27/%3E%3Crect x=%2725%27 y=%2725%27 width=%2714%27 height=%2714%27 fill=%27%23d8c09a%27/%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
 <link href="lib/maplibre-gl.css" rel="stylesheet">
-<link href="styles.css?v=6" rel="stylesheet">
+<link href="styles.css?v=7" rel="stylesheet">
 </head>
 <body>
 
@@ -109,30 +109,6 @@
     <a id="pCredit" class="credit" target="_blank" rel="noopener"></a>
   </div>
 
-  <!-- Voice guide -->
-  <div class="audio" id="audio">
-    <button type="button" class="a-btn a-main" id="aPlay" data-i18n-title="play" title="تشغيل">
-      <svg class="i-play" viewBox="0 0 24 24"><path d="M8 5.5v13l10.5-6.5z" fill="currentColor"/></svg>
-      <svg class="i-pause" viewBox="0 0 24 24"><path d="M7 5h3.5v14H7zM13.5 5H17v14h-3.5z" fill="currentColor"/></svg>
-    </button>
-    <div class="a-mid">
-      <div class="a-label"><span id="aStatus" data-i18n="listen">استمع إلى المرشد الصوتي</span><span id="aVoice" class="a-voice"></span></div>
-      <div class="a-bar" role="progressbar" aria-valuemin="0" aria-valuemax="100" id="aBar"><span id="aFill"></span></div>
-    </div>
-    <button type="button" class="a-btn" id="aReplay" data-i18n-title="replay" title="إعادة">
-      <svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 0 2.4-5.7M4 4v4h4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-    </button>
-    <button type="button" class="a-btn" id="aMute" data-i18n-title="mute" title="كتم الصوت" aria-pressed="false">
-      <svg class="i-vol" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="M15.5 8.5a5 5 0 0 1 0 7M18 6a8.5 8.5 0 0 1 0 12" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-      <svg class="i-muted" viewBox="0 0 24 24"><path d="M4 9.5h3.5L12 5.5v13l-4.5-4H4z" fill="currentColor"/><path d="m16 9.5 5 5M21 9.5l-5 5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg>
-    </button>
-    <label class="a-auto" title="">
-      <input type="checkbox" id="aAuto">
-      <span class="sw" aria-hidden="true"></span>
-      <span data-i18n="auto">تلقائي</span>
-    </label>
-  </div>
-  <p class="a-msg" id="aMsg" hidden></p>
 
   <div class="panel-body">
     <div id="pTags" class="tags"></div>
@@ -208,17 +184,12 @@
   </div>
 </dialog>
 
-<script src="config.js?v=6"></script>
 <script src="lib/maplibre-gl.js"></script>
-<script src="data.js?v=6"></script>
-<script src="data-miqat.js?v=6"></script>
-<script src="data-boundary.js?v=6"></script>
-<script src="data-gates.js?v=6"></script>
-<script src="data-oldgates.js?v=6"></script>
-<script src="pronounce.js?v=6"></script>
-<script src="narration-ar.js?v=6"></script>
-<script src="audio/manifest.js?v=6"></script>
-<script src="narrator.js?v=6"></script>
-<script src="app.js?v=6"></script>
+<script src="data.js?v=7"></script>
+<script src="data-miqat.js?v=7"></script>
+<script src="data-boundary.js?v=7"></script>
+<script src="data-gates.js?v=7"></script>
+<script src="data-oldgates.js?v=7"></script>
+<script src="app.js?v=7"></script>
 </body>
 </html>
