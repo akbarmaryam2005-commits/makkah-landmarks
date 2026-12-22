@@ -38,6 +38,10 @@ open-source voices (Piper ar_JO-kareem for Arabic, Kokoro for English) by tools/
 The Arabic text the voice reads is fully vowelled in narration-ar.js. To fix a word, edit it there and
 re-record just that place: python3 tools/record_local.py --models <models folder> <place id>
 
+Google voice (optional): with GOOGLE_TTS_KEY set, tools/make_audio_google.py records the Arabic from
+tools/narration-ar-full.json with a Google voice (default ar-XA-Chirp3-HD-Charon). The key is used only
+by the script and never goes into the website.
+
 Alternative recorded voice: tools/make-audio.js reads every panel's narration and saves it as
 audio/ar/<id>.mp3 and audio/en/<id>.mp3 using Google Cloud Text-to-Speech, then updates
 audio/manifest.js. Places with a recording play it; others use the browser voice.
