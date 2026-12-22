@@ -33,7 +33,12 @@ By default the guide uses the browser's own speech engine (Web Speech API). It p
 natural installed voice for the page language (Edge and Safari have the best Arabic voices).
 It reads only the text shown in the panel.
 
-Recorded voice (recommended): tools/make-audio.js reads every panel's narration and saves it as
+Recorded voice (included): every place has an Arabic and an English recording in audio/, made with
+open-source voices (Piper ar_JO-kareem for Arabic, Kokoro for English) by tools/record_local.py.
+The Arabic text the voice reads is fully vowelled in narration-ar.js. To fix a word, edit it there and
+re-record just that place: python3 tools/record_local.py --models <models folder> <place id>
+
+Alternative recorded voice: tools/make-audio.js reads every panel's narration and saves it as
 audio/ar/<id>.mp3 and audio/en/<id>.mp3 using Google Cloud Text-to-Speech, then updates
 audio/manifest.js. Places with a recording play it; others use the browser voice.
   GOOGLE_TTS_KEY=... node tools/make-audio.js      (the key is used only on your machine)

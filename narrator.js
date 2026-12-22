@@ -169,7 +169,9 @@
       // Recorded narration (audio/<lang>/<id>.mp3, listed in audio/manifest.js) is used first when it exists.
       const M = window.MK_AUDIO || {};
       this.fileSrc = id && M[lang] && M[lang][id] ? `audio/${lang}/${encodeURIComponent(id)}.mp3?v=${M.version || 1}` : null;
-      this.text = speakable(text, lang);
+      // Arabic uses the fully vowelled text from narration-ar.js when this place has one.
+      const voc = lang === "ar" && id && window.MK_AR_SPOKEN && window.MK_AR_SPOKEN[id];
+      this.text = voc ? String(voc) : speakable(text, lang);
       this.chunks = chunk(this.text);
       this.total = Math.max(1, this.chunks.reduce((n, c) => n + c.length, 0));
       this.index = 0; this.doneChars = 0; this.boundary = 0;
