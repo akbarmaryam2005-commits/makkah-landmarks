@@ -42,10 +42,6 @@ Google voice (optional): with GOOGLE_TTS_KEY set, tools/make_audio_google.py rec
 tools/narration-ar-full.json with a Google voice (default ar-XA-Chirp3-HD-Charon). The key is used only
 by the script and never goes into the website.
 
-Alternative recorded voice: tools/make-audio.js reads every panel's narration and saves it as
-audio/ar/<id>.mp3 and audio/en/<id>.mp3 using Google Cloud Text-to-Speech, then updates
-audio/manifest.js. Places with a recording play it; others use the browser voice.
-  GOOGLE_TTS_KEY=... node tools/make-audio.js      (the key is used only on your machine)
 If a device has no voice for the page language, the guide says so instead of reading the text
 with a voice for another language.
 
