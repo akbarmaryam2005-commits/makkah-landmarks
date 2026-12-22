@@ -38,9 +38,9 @@ open-source voices (Piper ar_JO-kareem for Arabic, Kokoro for English) by tools/
 The Arabic text the voice reads is fully vowelled in narration-ar.js. To fix a word, edit it there and
 re-record just that place: python3 tools/record_local.py --models <models folder> <place id>
 
-Google voice (optional): with GOOGLE_TTS_KEY set, tools/make_audio_google.py records the Arabic from
-tools/narration-ar-full.json with a Google voice (default ar-XA-Chirp3-HD-Charon). The key is used only
-by the script and never goes into the website.
+Cloud voice (optional): tools/make_audio_cloud.py records the Arabic from tools/narration-ar-full.json
+with Google (GOOGLE_TTS_KEY, e.g. ar-XA-Chirp3-HD-Charon) or Azure (AZURE_SPEECH_KEY, region eastus,
+e.g. ar-SA-HamedNeural). Keys are used only by the script and never go into the website.
 
 If a device has no voice for the page language, the guide says so instead of reading the text
 with a voice for another language.
