@@ -90,7 +90,7 @@ window.GATES = [
   },
   {
     id: "g-marwah", number: null, main: false, coords: [39.82717, 21.42518], precision: "approx", cats: ["masa"],
-    view: { zoom: 18, pitch: 50, bearing: 60 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 60 }, photo: {"src": "images/places/masa-1.jpg", "credit": "Tahir mq, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Mas%27aa2.jpg", "note": {"ar": "صورة ذات صلة: المسعى من الداخل، وليست صورة للباب نفسه.", "en": "Related view: inside the Mas'a. This is not a photo of the gate itself."}},
     ar: {
       name: "باب المروة", tagline: "عند طرف المسعى من جهة المروة",
       history: "يحمل اسم جبل المروة الذي ينتهي عنده السعي.",
@@ -111,7 +111,7 @@ window.GATES = [
   },
   {
     id: "g-fath", number: "45", main: true, coords: [39.82647, 21.4255], precision: "approx", cats: ["main"],
-    view: { zoom: 18, pitch: 50, bearing: 180 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 180 }, photo: {"src": "images/places/haram-main-gate-night.jpg", "pos": "center 30%", "credit": "Md iet, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:One_of_main_entrance_Grand_mosque_of_Kaaba.jpg", "note": {"ar": "صورة ذات صلة: أحد الأبواب الرئيسية للمسجد الحرام، ولم يُحدَّد اسمه في مصدر الصورة. ليست صورة مؤكدة لهذا الباب.", "en": "Related view: one of the Sacred Mosque's main gates; the photo's source doesn't say which. It is not a confirmed photo of this gate."}},
     ar: {
       name: "باب الفتح", tagline: "أحد الأبواب الخمسة الرئيسية",
       history: "من أبواب التوسعة السعودية في الجهة الشمالية.",
@@ -132,7 +132,7 @@ window.GATES = [
   },
   {
     id: "g-umrah", number: "62", main: true, coords: [39.82443, 21.4255], precision: "approx", cats: ["main"],
-    view: { zoom: 18, pitch: 50, bearing: 150 }, photo: null,
+    view: { zoom: 18, pitch: 50, bearing: 150 }, photo: {"src": "images/places/haram-main-gate-day.jpg", "pos": "center 40%", "credit": "Tevfik Teker, CC BY 3.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Al_Masjid_Al_Haram_-_panoramio.jpg", "note": {"ar": "صورة ذات صلة: أحد الأبواب الرئيسية للمسجد الحرام، ولم يُحدَّد اسمه في مصدر الصورة. ليست صورة مؤكدة لهذا الباب.", "en": "Related view: one of the Sacred Mosque's main gates; the photo's source doesn't say which. It is not a confirmed photo of this gate."}},
     ar: {
       name: "باب العمرة", tagline: "أحد الأبواب الخمسة الرئيسية",
       history: "يحمل اسم باب العمرة التاريخي الذي عُرف قديمًا بباب بني سهم، وسُمي كذلك لأن المعتمرين القادمين من التنعيم كانوا يدخلون منه.",
@@ -174,7 +174,7 @@ window.GATES = [
   },
   {
     id: "g-kabdullah", number: "100", main: true, coords: [39.8262, 21.4284], precision: "approx", cats: ["main"],
-    view: { zoom: 17.4, pitch: 50, bearing: 180 }, photo: null,
+    view: { zoom: 17.4, pitch: 50, bearing: 180 }, photo: {"src": "images/places/king-abdullah-expansion-interior.jpg", "credit": "BlackHole360, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Interior_of_the_Third_Expansion.jpg", "note": {"ar": "صورة ذات صلة: من داخل توسعة الملك عبدالله، وليست صورة للباب نفسه.", "en": "Related view: inside the King Abdullah expansion. This is not a photo of the gate itself."}},
     video: "https://x.com/SulimanXl/status/1816015542592979254?s=08",
     ar: {
       name: "باب الملك عبدالله", tagline: "مدخل توسعة الملك عبدالله الشمالية",
@@ -203,7 +203,7 @@ window.GATES = [
     sources: [["General Authority for the Care of the Grand Mosque and the Prophet\u2019s Mosque", "https://alharamain.gov.sa/"], ["Saudi Gazette, 21 Mar 2025", "https://saudigazette.com.sa/article/650342/SAUDI-ARABIA/Key-gates-and-bridges-designated-at-Grand-Mosque-to-manage-Ramadan-crowds"], ["Wikipedia: Masjid al-Haram", "https://en.wikipedia.org/wiki/Masjid_al-Haram"]]
   },
   {
-    id: "g-nabi", number: null, main: false, coords: null, precision: "pending", cats: ["masa"], photo: null,
+    id: "g-nabi", number: null, main: false, coords: null, precision: "pending", cats: ["masa"], photo: {"src": "images/places/masa-2.jpg", "credit": "Tahir mq, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Mas%27aa3.jpg", "note": {"ar": "صورة ذات صلة: المسعى من الداخل، وليست صورة للباب نفسه.", "en": "Related view: inside the Mas'a. This is not a photo of the gate itself."}},
     ar: {
       name: "باب النبي محمد ﷺ", tagline: "من مخارج منطقة المسعى",
       history: "يحمل اسم باب النبي التاريخي، الذي ذُكر أن النبي ﷺ كان يدخل منه ويخرج من بيته في زقاق العطارين.",

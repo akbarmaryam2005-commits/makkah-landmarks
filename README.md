@@ -42,6 +42,7 @@ data-gates.js      current gates
 data-oldgates.js   historical gates, eras and comparison images
 img/               landmark photos from Wikimedia Commons (credits in each panel)
 images/gates/      gate photos supplied for the site (Bab al-Salam photo: Saudi Press Agency)
+images/places/     Commons photos for boundary points, gates and historical gates (credits and "related view" notes in each panel)
 lib/               MapLibre GL JS 4.7.1 (BSD-3-Clause)
 
 Tips

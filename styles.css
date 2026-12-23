@@ -367,3 +367,6 @@ body.has-timeline #legend{display:none}
 .video-btn:focus-visible{outline:2.5px solid var(--sand);outline-offset:2px}
 a.credit:not([href]){cursor:default}
 #pSections section p+p{margin-top:10px}
+.photo-note{margin:0 0 12px!important;padding:8px 12px;border-radius:10px;background:#f0e1c4;color:var(--brown)!important;font-size:13px!important;line-height:1.5;display:flex;gap:6px}
+.photo-note::before{content:"📷";flex:none}
+.photo-note[hidden]{display:none}

@@ -556,13 +556,14 @@
     if (item.photo) {
       img.hidden = false; $("pNoPhoto").hidden = true;
       img.onload = () => img.classList.add("loaded");
-      img.onerror = () => { img.hidden = true; $("pNoPhoto").hidden = false; $("pCredit").hidden = true; };
+      img.onerror = () => { img.hidden = true; $("pNoPhoto").hidden = false; $("pCredit").hidden = true; $("pPhotoNote").hidden = true; };
       img.style.objectPosition = item.photo.pos || "";
       img.src = item.photo.src; img.alt = c.name;
       $("pCredit").textContent = "📷 " + item.photo.credit; $("pCredit").hidden = false;
+      $("pPhotoNote").textContent = item.photo.note ? item.photo.note[lang] : ""; $("pPhotoNote").hidden = !item.photo.note;
       if (item.photo.page) $("pCredit").href = item.photo.page; else $("pCredit").removeAttribute("href");
     } else {
-      img.hidden = true; img.removeAttribute("src"); $("pNoPhoto").hidden = false; $("pCredit").hidden = true;
+      img.hidden = true; img.removeAttribute("src"); $("pNoPhoto").hidden = false; $("pCredit").hidden = true; $("pPhotoNote").hidden = true;
     }
     $("pNumber").hidden = !item.number;
     $("pNumber").innerHTML = item.number ? `<span><small>${esc(t("gateNo"))}</small>${esc(item.number)}</span>` : "";
@@ -680,11 +681,11 @@
   const ABOUT = {
     ar: `<p>دليل رقمي تفاعلي لمكة المكرمة والمسجد الحرام في خمسة أقسام: المعالم، والمواقيت، وحدود الحرم، وأبواب الحرم الحالية، وأبواب الحرم القديمة.</p>
       <p><b>الدقة</b></p><ul><li>كل موقع مُعلَّم بدرجة دقته: متحقق منه، أو تقريبي، أو تخطيطي، أو بانتظار التحقق.</li><li>أرقام الأبواب من الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي كما نشرتها سعودي جازيت (2025)، ومن دليل الرئاسة لعام 1430هـ.</li><li>لا يُرسم خط لحدود الحرم لعدم توفر بيانات مساحية مفتوحة يمكن التحقق منها.</li></ul>
-      <p><b>البيانات</b></p><ul><li>التضاريس: AWS Terrain Tiles. الصور الجوية: Esri World Imagery. المباني والطرق: OpenStreetMap عبر OpenFreeMap. الصور: Wikimedia Commons، ووكالة الأنباء السعودية (واس)، وصور زُوِّد بها الموقع.</li></ul>
+      <p><b>البيانات</b></p><ul><li>التضاريس: AWS Terrain Tiles. الصور الجوية: Esri World Imagery. المباني والطرق: OpenStreetMap عبر OpenFreeMap. الصور: Wikimedia Commons (ومنها صور تاريخية من مكتبة الكونغرس ومجموعة خليلي)، ووكالة الأنباء السعودية (واس)، وصور زُوِّد بها الموقع.</li></ul>
       <p><b>مراجع رسمية</b></p><ul><li><a href="https://alharamain.gov.sa/" target="_blank" rel="noopener">الهيئة العامة للعناية بشؤون المسجد الحرام والمسجد النبوي</a></li><li><a href="https://www.rcmc.gov.sa/e-services/interactive-geospatial-maps-of-makkah" target="_blank" rel="noopener">الهيئة الملكية لمدينة مكة المكرمة والمشاعر المقدسة: الخرائط الجيومكانية</a></li></ul>`,
     en: `<p>An interactive digital guide to Makkah and the Sacred Mosque in five sections: Landmarks, Miqat Locations, Haram Boundaries, current Gates and Historical Gates.</p>
       <p><b>Accuracy</b></p><ul><li>Every position is labelled with its precision: verified, approximate, schematic or pending verification.</li><li>Gate numbers come from the General Authority for the Care of the Two Holy Mosques as reported by Saudi Gazette (2025), and from the Presidency's 1430 AH guide.</li><li>No Haram boundary line is drawn, because no open, verifiable survey of it was available.</li></ul>
-      <p><b>Data</b></p><ul><li>Terrain: AWS Terrain Tiles. Imagery: Esri World Imagery. Buildings and roads: OpenStreetMap via OpenFreeMap. Photos: Wikimedia Commons, the Saudi Press Agency (SPA), and photos supplied for this site.</li></ul>
+      <p><b>Data</b></p><ul><li>Terrain: AWS Terrain Tiles. Imagery: Esri World Imagery. Buildings and roads: OpenStreetMap via OpenFreeMap. Photos: Wikimedia Commons (including historical photos from the Library of Congress and the Khalili Collections), the Saudi Press Agency (SPA), and photos supplied for this site.</li></ul>
       <p><b>Official references</b></p><ul><li><a href="https://alharamain.gov.sa/" target="_blank" rel="noopener">General Authority for the Care of the Two Holy Mosques</a></li><li><a href="https://www.rcmc.gov.sa/e-services/interactive-geospatial-maps-of-makkah" target="_blank" rel="noopener">Royal Commission for Makkah City and Holy Sites: geospatial maps</a></li></ul>`
   };
   $("aboutBtn").addEventListener("click", () => {

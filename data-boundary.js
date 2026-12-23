@@ -78,7 +78,7 @@ window.BOUNDARY = [
     precision: "approx",
     cats: ["east"],
     view: { zoom: 14.6, pitch: 55, bearing: 0 },
-    photo: null,
+    photo: {"src": "images/places/jiranah-mosque.jpg", "credit": "saudipics, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Al_-_Jaranah_Mosque.jpg"},
     ar: {
       name: "الجعرانة",
       tagline: "حد الحرم من جهة الجعرانة",
@@ -102,7 +102,7 @@ window.BOUNDARY = [
     coords: null,
     precision: "pending",
     cats: ["west"],
-    photo: null,
+    photo: {"src": "images/places/hudaybiyah-mosque.jpg", "credit": "Sadrettin, CC BY-SA 4.0, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Masjid_al-Hudaibiyah_03.jpg"},
     ar: {
       name: "الحديبية (الشميسي)",
       tagline: "حد الحرم من جهة جدة",
@@ -126,7 +126,7 @@ window.BOUNDARY = [
     coords: null,
     precision: "pending",
     cats: ["south"],
-    photo: null,
+    photo: {"src": "images/places/makkah-hills.jpg", "credit": "Yousefmadari, Public domain, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Makkah_hills.jpg", "note": {"ar": "صورة ذات صلة: جبال قريبة من مكة المكرمة، وليست صورة لموضع هذا الحد نفسه.", "en": "Related view: hills near Makkah. This is not a photo of this boundary point itself."}},
     ar: {
       name: "أضاة لِبْن",
       tagline: "حد الحرم من جهة اليمن",
@@ -150,7 +150,7 @@ window.BOUNDARY = [
     coords: null,
     precision: "pending",
     cats: ["east"],
-    photo: null,
+    photo: {"src": "images/places/makkah-hills.jpg", "credit": "Yousefmadari, Public domain, via Wikimedia Commons", "page": "https://commons.wikimedia.org/wiki/File:Makkah_hills.jpg", "note": {"ar": "صورة ذات صلة: جبال قريبة من مكة المكرمة، وليست صورة لموضع هذا الحد نفسه.", "en": "Related view: hills near Makkah. This is not a photo of this boundary point itself."}},
     ar: {
       name: "ثنية جبل المقطّع",
       tagline: "حد الحرم من جهة العراق",

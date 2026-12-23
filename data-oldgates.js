@@ -48,7 +48,7 @@ window.OLDGATES_COMPARE = {
       { name: "باب علي", alt: "باب بني هاشم، باب البطحاء", history: "له ثلاثة طاقات، وجُدد في العهد العثماني.", significance: "ذكر دليل الرئاسة (1430هـ) بابًا باسم باب علي في الساحة الشرقية.", facts: ["الجهة: الشرقية", "عدد الطاقات: 3", "من أسمائه: باب بني هاشم", "الحالة: الاسم مستمر في باب حالي"] },
       { name: "Bab Ali", alt: "Bab Bani Hashim, Bab al-Batha'", history: "A gate of three arches, renovated in the Ottoman period.", significance: "The Presidency's 1430 AH guide lists a Bab Ali in the eastern courtyard.", facts: ["Side: east", "Arches: 3", "Also called Bab Bani Hashim", "Status: name continues at a current gate"] },
       [OKAZ, NAMES, ["Presidency visitor guide 1430 AH", "https://makkawi.azurewebsites.net/Article/688"]],
-      { photo: { src: "https://upload.wikimedia.org/wikipedia/commons/1/1a/Mekka_B%C3%A2b_%CA%BBAl%C4%AB%2C_Tor_der_heiligen_Moschee_an_der_Ostecke%3B_durch_das_mittlere_Portal_wird_das_Zemzemhaus_sichtbar._LCCN2002714730.jpg", credit: "B. Moritz (c. 1914, Library of Congress), Public domain, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Mekka_B%C3%A2b_%CA%BBAl%C4%AB%2C_Tor_der_heiligen_Moschee_an_der_Ostecke%3B_durch_das_mittlere_Portal_wird_das_Zemzemhaus_sichtbar._LCCN2002714730.jpg" } }),
+      { photo: { src: "images/places/bab-ali-c1914.jpg", credit: "B. Moritz (c. 1914, Library of Congress), Public domain, via Wikimedia Commons", page: "https://commons.wikimedia.org/wiki/File:Mekka_B%C3%A2b_%CA%BBAl%C4%AB%2C_Tor_der_heiligen_Moschee_an_der_Ostecke%3B_durch_das_mittlere_Portal_wird_das_Zemzemhaus_sichtbar._LCCN2002714730.jpg" } }),
     // South side, east to west
     g("o-bazan", "south", 0, 2, "gone", null,
       { name: "باب بازان", alt: "باب بني عائذ", history: "له طاقان، وسُمي بعين بازان القريبة منه.", significance: "يرتبط بعين بازان، إحدى عيون مكة القديمة.", facts: ["الجهة: الجنوبية", "عدد الطاقات: 2", "الحالة: غير مذكور في قوائم الأبواب الحالية"] },
@@ -113,4 +113,40 @@ window.OLDGATES_COMPARE = {
       { name: "Bab al-Dariba", alt: "", history: "Near the Bab al-Salam minaret and counted among the northern gates; rebuilt by Qasim Bek. A single opening with a wooden door, leading to Suwayqa Street.", significance: "One of the small gates that linked the mosque to the neighbouring markets.", facts: ["Side: north", "Rebuilt by Qasim Bek (Ottoman era)", "Leads to Suwayqa", "Status: not in today's gate lists"] },
       [OKAZ, NORTH])
   ];
+})();
+
+// Related-view photos for historical gates that have no photo of their own (no photo of these gates is known).
+// Each carries a note in both languages saying it shows the old mosque, not the gate itself.
+(() => {
+  const P = {
+ "court": {
+  "src": "images/places/haram-1889-courtyard.jpg",
+  "credit": "al-Sayyid Abd al-Ghaffar, 1889, Library of Congress, public domain, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Ansicht_de_Moschee,_w%C3%A4hrend_darin_ein_gemeinschaftliches_%C3%87al%C3%A4t_abgehalten_wird_LCCN2013646214.jpg",
+  "note": {
+   "ar": "صورة ذات صلة: صحن المسجد الحرام عام 1889م قبل التوسعات السعودية. لا يمكن تمييز هذا الباب فيها.",
+   "en": "Related view: the Sacred Mosque's courtyard in 1889, before the Saudi expansions. This gate can't be picked out in it."
+  }
+ },
+ "pan": {
+  "src": "images/places/haram-c1880-panorama.jpg",
+  "credit": "Muhammad Sadiq Bey, c. 1880, Khalili Collections, CC BY-SA 3.0, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Edited_Khalili_Collection_Hajj_and_Arts_of_Pilgrimage_arc.pp_0211.02-Photo_of_Mecca_by_Muhammad_Sadiq_Bey_ca.1880-ccbysa3.0.png",
+  "note": {
+   "ar": "صورة ذات صلة: المسجد الحرام نحو عام 1880م قبل التوسعات السعودية. لا يمكن تمييز هذا الباب فيها.",
+   "en": "Related view: the Sacred Mosque around 1880, before the Saudi expansions. This gate can't be picked out in it."
+  }
+ },
+ "west": {
+  "src": "images/places/haram-1889-west-side.jpg",
+  "credit": "al-Sayyid Abd al-Ghaffar, 1889, Library of Congress, public domain, via Wikimedia Commons",
+  "page": "https://commons.wikimedia.org/wiki/File:Zweite_Ansicht_der_Stadt_Mekka_%C3%BCber_die_nordwestliche_(rechts)_und_die_s%C3%BCdwestliche_Seite_(links)_der_Moschee_hinaus_LCCN2012648181.jpg",
+  "note": {
+   "ar": "صورة ذات صلة: المسجد الحرام عام 1889م، تُظهر جهتيه الشمالية الغربية والجنوبية الغربية. لا يمكن تمييز هذا الباب فيها.",
+   "en": "Related view: the Sacred Mosque in 1889, showing its north-west and south-west sides. This gate can't be picked out in it."
+  }
+ }
+};
+  const M = {"o-salam": "court", "o-nabi": "court", "o-abbas": "court", "o-sudda": "pan", "o-basitiyya": "pan", "o-qutbi": "pan", "o-ziyada": "pan", "o-dariba": "pan", "o-wada": "west", "o-ibrahim": "west", "o-umrah": "west", "o-bazan": "west", "o-baghla": "west", "o-safa": "west", "o-ajyadsaghir": "west", "o-mujahidiyya": "west", "o-ajlan": "west", "o-ummhani": "west"};
+  window.OLDGATES.forEach(g => { if (!g.photo && M[g.id]) g.photo = P[M[g.id]]; });
 })();
